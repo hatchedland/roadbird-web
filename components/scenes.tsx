@@ -1,0 +1,242 @@
+'use client'
+import { Scene, along, ease, on, part, q, reveal, say, type Draw } from './scene'
+
+const ROAD = 'M64 452C92 392 60 344 112 300S236 256 224 194 152 112 262 44'
+const LANES = ['M-10 372 120 350 250 392 380 360', 'M-10 226 88 214 190 236 380 190', 'M300-10 286 120 330 250 312 460', 'M20-10 44 110 8 250', 'M-10 108 120 92 224 130 380 96', 'M150 460 190 360 180 300', 'M112 300 196 330 286 300', 'M224 194 300 214']
+
+/** Both ends in view, for the scene about hiding them. */
+const SHARED = 'M62 300C104 214 146 330 196 244S256 166 298 150'
+
+/** A map of our own, drawn in the app's colours. */
+function Map({ dark, road = ROAD, children }: { dark?: boolean; road?: string; children?: React.ReactNode }) {
+  return (
+    <svg className={dark ? 'map map--dark' : 'map'} viewBox="0 0 360 440" preserveAspectRatio="xMidYMid slice">
+      <path className="map__green" d="M180-10C260 10 330-10 372 30V120C320 92 250 112 206 70Z" />
+      <path className="map__water" d="M-10 262C30 250 44 286 24 312S-10 330-10 330Z" />
+      {LANES.map((d) => <path key={d} className="map__lane" d={d} />)}
+      <path className="map__main" d={road} />
+      {children}
+    </svg>
+  )
+}
+const Route = ({ road = ROAD }) => <><path className="casing" d={road} pathLength={1} /><path className="route" d={road} pathLength={1} /></>
+const Pin = ({ className, x, y, fill, children }: { className?: string; x?: number; y?: number; fill: string; children: React.ReactNode }) => (
+  <g className={className} transform={x === undefined ? undefined : `translate(${x} ${y})`}>
+    <g className="pin"><path d="M0 0-10-14A17 17 0 1 1 10-14Z" fill={fill} stroke="#fff" strokeWidth="3" />{children}</g>
+  </g>
+)
+const Star = () => <path d="m0-34 2.6 5.4 5.9.8-4.3 4.1 1 5.9L0-21.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z" fill="#fff" transform="translate(0 -1)" />
+const Dot = ({ className, name, letter }: { className: string; name?: string; letter?: string }) => (
+  <g className={className}>
+    <circle r={letter ? 15 : 9} className={letter ? 'dot dot--rider' : 'dot'} />
+    {letter && <text y="5" textAnchor="middle" className="dot__letter">{letter}</text>}
+    {name && <text y="32" textAnchor="middle" className="dot__name">{name}</text>}
+  </g>
+)
+
+// The riding screen: speed, road, and one tap on Mark spot.
+const riding: Draw = (p, el) => {
+  const d = 0.06 + 0.86 * p
+  reveal(el, '.casing,.route', d)
+  along(el, '.map__main', '.me', d)
+  along(el, '.map__main', '.spot', 0.06 + 0.86 * 0.45)
+  say(el, '.speed b', String(Math.round(52 + 9 * Math.sin(p * 11))))
+  say(el, '.km', (12.4 + p * 2.6).toFixed(1))
+  on(el, '.mark', p > 0.42 && p < 0.47)
+  on(el, '.spot', p > 0.45)
+  on(el, '.saved', p > 0.47 && p < 0.74)
+  q(el, '.scene__in').style.opacity = String(Math.min(1, part(p, 0, 0.03), 1 - part(p, 0.97, 1)))
+}
+export const RidingScene = () => (
+  <Scene draw={riding} seconds={11} still={0.6} className="riding" label="The riding screen: your speed in large numbers, the road behind you in yellow. One tap on Mark spot drops a pin.">
+    <Map dark><Route /><Pin className="spot" fill="#6B3FA0"><Star /></Pin><Dot className="me" /></Map>
+    <div className="riding__band">
+      <p className="speed"><b>54</b><small>km/h</small></p>
+      <p className="riding__stats"><span><b className="km">12.4</b> km</span><span><b>0:21</b> h</span><span className="dim">27° · Clear</span></p>
+    </div>
+    <p className="saved">Spot saved<small>Name it later</small></p>
+    <div className="riding__keys">
+      <i className="key"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></i>
+      <span className="mark">Mark spot</span>
+      <i className="key key--end"><svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6" /></svg></i>
+    </div>
+  </Scene>
+)
+
+// Twelve hours as a road, sliding under the rider.
+const HOURS = ['Now', '3 PM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM', '1 AM']
+const TEMPS = [27, 27, 26, 25, 22, 21, 21, 20, 20, 19, 19, 19]
+const weather: Draw = (p, el) => {
+  const x = ease(part(p, 0.12, 0.5)) - ease(part(p, 0.84, 0.98))
+  q(el, '.hours').style.transform = `translateX(${-23 * x}em)`
+  const rain = p > 0.3 && p < 0.9
+  on(el, '.advice', rain)
+  on(el, '.sky', rain)
+}
+export const WeatherScene = () => (
+  <Scene draw={weather} seconds={9} still={0.6} className="card weather" label="The next twelve hours drawn as a road. Rain starts at 6 pm, and the app says to pack your rain gear.">
+    <div className="weather__top"><p className="title">Rain from 6 PM</p><span className="sky"><img src="/img/clear.webp" alt="" /><img src="/img/rain.webp" alt="" /></span></div>
+    <p className="advice"><b>Pack your rain gear</b>80% chance of rain</p>
+    <div className="hours">
+      <div className="hours__road"><i className="rainy" /><i className="night" /></div>
+      <div className="hours__row">{HOURS.map((h, i) => <span key={h}>{h}<b>{TEMPS[i]}°</b><em>{i > 3 && i < 8 ? '80%' : ''}</em></span>)}</div>
+    </div>
+  </Scene>
+)
+
+// Holding SOS for two seconds.
+const sos: Draw = (p, el) => {
+  const hold = part(p, 0.12, 0.45)
+  q(el, '.ring').setAttribute('stroke-dasharray', `${p > 0.62 && p < 0.95 ? 1 : p > 0.95 ? 0 : hold} 2`)
+  on(el, '.sos', hold > 0 && p < 0.5)
+  on(el, '.help', p > 0.46 && p < 0.95)
+}
+export const SosScene = () => (
+  <Scene draw={sos} seconds={7} still={0.6} className="sos-scene" label="Holding the SOS button for two seconds opens a screen to call 112 or share your location.">
+    <div className="sos"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" className="track" /><circle cx="50" cy="50" r="45" className="ring" pathLength={1} transform="rotate(-90 50 50)" /></svg><b>SOS</b></div>
+    <div className="help"><b>Call 112</b><span>Share my location</span><small>NH 44, near Devanahalli<br />13.2437, 77.7120</small></div>
+  </Scene>
+)
+
+// Signal drops, the ride keeps recording, then syncs.
+const offline: Draw = (p, el) => {
+  reveal(el, '.casing,.route', 0.05 + 0.9 * part(p, 0, 0.85))
+  along(el, '.map__main', '.me', 0.05 + 0.9 * part(p, 0, 0.85))
+  const gone = p > 0.2 && p < 0.7
+  on(el, '.signal', gone, 'off')
+  say(el, '.signal span', gone ? 'No signal. Still recording' : p >= 0.85 ? 'Ride synced' : p >= 0.7 ? 'Back in range. Syncing' : 'Recording')
+}
+export const OfflineScene = () => (
+  <Scene draw={offline} seconds={10} still={0.5} className="half" label="The phone loses signal in the hills, the ride keeps recording, and it syncs when signal returns.">
+    <Map><Route /><Dot className="me" /></Map>
+    <p className="signal"><i><u /><u /><u /><u /></i><span>Recording</span></p>
+  </Scene>
+)
+
+// A ride opens with its photos; the road draws itself on a pane of glass.
+const photos: Draw = (p, el) => {
+  const x = ease(part(p, 0.26, 0.34)) + ease(part(p, 0.54, 0.62)) - 2 * ease(part(p, 0.92, 1))
+  q(el, '.reel').style.transform = `translateX(${(-100 / 3) * x}%)`
+  say(el, '.count', `${Math.round(x) + 1}/3`)
+  reveal(el, '.glass path', p > 0.96 ? 1 : ease(part(p, 0.04, 0.5)))
+  say(el, '.stone-mini b', (54.5 * ease(part(p, 0.04, 0.5))).toFixed(1))
+  on(el, '.with', p > 0.5)
+}
+export const PhotosScene = () => (
+  <Scene draw={photos} seconds={10} still={0.85} className="card photos" label="A ride card: swiping through its photos while the route draws itself on a small glass tile. Bengaluru to Nandi Hills, 54.5 km, with Asha and Kabir.">
+    <div className="window"><div className="reel"><i style={{ backgroundPosition: '50% 60%' }} /><i style={{ backgroundSize: '260%', backgroundPosition: '52% 78%' }} /><i style={{ backgroundSize: '300%', backgroundPosition: '22% 100%' }} /></div><span className="count">1/3</span></div>
+    <div className="glass"><svg viewBox="0 0 360 440"><path className="casing" d={ROAD} pathLength={1} /><path className="route" d={ROAD} pathLength={1} /></svg></div>
+    <div className="facts">
+      <div className="stone-mini"><span>KM</span><b>54.5</b></div>
+      <div><p className="title">Nandi Hills sunrise</p><p>Bengaluru → Nandi Hills</p><small>1h 46m · 1 stop · 3 photos</small><p className="with"><i>A</i><i>K</i>With Asha and Kabir</p></div>
+    </div>
+  </Scene>
+)
+
+// Tap a stop for its photos, a note for its songs.
+const memory: Draw = (p, el) => {
+  reveal(el, '.casing,.route', ease(part(p, 0, 0.2)) * (p > 0.98 ? 0 : 1))
+  on(el, '.cam', p > 0.18 && p < 0.98)
+  on(el, '.note', p > 0.1 && p < 0.98)
+  const finger = q(el, '.finger')
+  const second = p > 0.58
+  finger.setAttribute('transform', second ? 'translate(112 300)' : 'translate(224 176)')
+  finger.classList.toggle('on', (p > 0.22 && p < 0.29) || (p > 0.6 && p < 0.67))
+  on(el, '.drawer--photos', p > 0.28 && p < 0.55)
+  on(el, '.drawer--songs', p > 0.66 && p < 0.93)
+}
+export const MemoryScene = () => (
+  <Scene draw={memory} seconds={11} still={0.45} className="half tall" label="Tapping a stop on the ride's map opens the photos taken there. Tapping a note opens the songs played on that stretch.">
+    <Map>
+      <Route />
+      <g className="note" transform="translate(112 300)"><g className="pop"><circle r="14" /><path d="M-3 5V-6l8-2V3M-3 5a3 2.4 0 1 1-1-2M5 3a3 2.4 0 1 1-1-2" /></g></g>
+      <Pin className="cam" x={224} y={194} fill="#6B3FA0"><path d="M-8-31h4l2-3h4l2 3h4v12H-8Z" fill="#fff" /><circle cy="-25" r="3" fill="#6B3FA0" /></Pin>
+      <g className="finger"><circle r="22" /></g>
+    </Map>
+    <div className="drawer drawer--photos"><p className="title">Ghat viewpoint</p><small>km 41 · 6:34 AM · 3 photos</small><div className="thumbs"><i style={{ backgroundPosition: '50% 60%' }} /><i style={{ backgroundSize: '420%', backgroundPosition: '52% 78%' }} /><i style={{ backgroundSize: '480%', backgroundPosition: '22% 100%' }} /></div></div>
+    <div className="drawer drawer--songs"><p className="title">On the road</p><small>41 km · 1 h 10 min</small><ul><li>Open Throttle<span>5:42 AM</span></li><li>Chai at Dawn<span>5:56 AM</span></li><li>Last Hairpin<span>6:11 AM</span></li></ul></div>
+  </Scene>
+)
+
+// Stop for two minutes and the star becomes a milestone.
+const wish: Draw = (p, el) => {
+  const ride = 0.62 * ease(part(p, 0.02, 0.3)) + 0.38 * ease(part(p, 0.78, 1))
+  q(el, '.wish__rider').style.left = `${-14 + 114 * ride}%`
+  const wait = part(p, 0.32, 0.56)
+  q(el, '.ring').setAttribute('stroke-dasharray', `${wait} 2`)
+  say(el, '.wish__label', p < 0.32 ? 'Want to go' : p < 0.57 ? `Stopped ${Math.floor(wait * 2)}:${String(Math.floor((wait * 120) % 60)).padStart(2, '0')}` : 'Visited')
+  on(el, '.wish__mark', p >= 0.57)
+}
+export const WishScene = () => (
+  <Scene draw={wish} seconds={9} still={0.7} className="wish" label="A rider stops at a wishlist place for two minutes, and its star turns into a visited milestone.">
+    <div className="wish__mark"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" className="track" /><circle cx="50" cy="50" r="46" className="ring" pathLength={1} transform="rotate(-90 50 50)" /></svg>
+      <svg className="star" viewBox="-12 -38 24 24"><Star /></svg><span className="stone-mini"><span>KM</span><b>98</b></span></div>
+    <p className="title">Lepakshi temple</p><p className="wish__label">Want to go</p>
+    <div className="wish__road"><i className="wish__rider rider" /></div>
+  </Scene>
+)
+
+// Everyone on one map.
+const group: Draw = (p, el) => {
+  const lead = 0.2 + 0.72 * p, gap = 0.1 + 0.05 * Math.sin(p * Math.PI * 2)
+  along(el, '.map__main', '.k', lead)
+  along(el, '.map__main', '.me', lead - 0.1)
+  along(el, '.map__main', '.a', lead - 0.1 - gap)
+  reveal(el, '.casing,.route', lead - 0.1)
+  say(el, '.line span', `3 riding · Asha ${(gap * 12).toFixed(1)} km behind`)
+  q(el, '.scene__in').style.opacity = String(Math.min(part(p, 0, 0.03), 1 - part(p, 0.97, 1)))
+}
+export const GroupScene = () => (
+  <Scene draw={group} seconds={12} still={0.5} className="half" label="Three riders moving along the same road on one map, with a line saying Asha is 1.4 km behind.">
+    <Map dark><Route /><Dot className="a" letter="A" name="Asha" /><Dot className="k" letter="K" name="Kabir" /><Dot className="me" /></Map>
+    <p className="line"><span>3 riding · Asha 1.4 km behind</span></p>
+  </Scene>
+)
+
+// The group's numbers, then each rider's.
+const RIDERS = [['Group', 55, 40, 74, 462], ['You', 54.5, 40, 58, 468], ['Asha', 56.8, 44, 74, 480], ['Kabir', 53.6, 40, 68, 438]] as const
+const numbers: Draw = (p, el) => {
+  const at = p * 4, i = Math.floor(at) % 4, k = ease(part(at % 1, 0, 0.22)), from = RIDERS[(i + 3) % 4], to = RIDERS[i]
+  el.querySelectorAll('.who > *').forEach((n, j) => n.classList.toggle('on', j === i))
+  const mix = (n: 1 | 2 | 3 | 4) => from[n] + (to[n] - from[n]) * k
+  say(el, '.n1', `${mix(1).toFixed(1)} km`); say(el, '.n2', `${Math.round(mix(2))} km/h`)
+  say(el, '.n3', `${Math.round(mix(3))} km/h`); say(el, '.n4', `${Math.round(mix(4))} m`)
+}
+export const NumbersScene = () => (
+  <Scene draw={numbers} seconds={10} still={0.2} className="card numbers" label="A ride's numbers for the whole group, then for each rider in turn: distance, average speed, top speed and climb.">
+    <div className="who"><span className="who__group"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.3 0-7 1.2-7 3.500V19h14v-2.500C15 14.200 10.300 13 8 13Zm8 0h-1c1.200.8 2 2 2 3.500V19h6v-2.500c0-2.300-4.700-3.500-7-3.500Z" /></svg><strong>3</strong><em>Group</em></span>{['You', 'Asha', 'Kabir'].map((n) => <span key={n}><b>{n === 'You' ? 'R' : n[0]}</b><em>{n}</em></span>)}</div>
+    <dl><div><dt>Distance</dt><dd className="n1" /></div><div><dt>Avg moving</dt><dd className="n2" /></div><div><dt>Top speed</dt><dd className="n3" /></div><div><dt>Climb</dt><dd className="n4" /></div></dl>
+  </Scene>
+)
+
+// Joining a hosted ride.
+const join: Draw = (p, el) => {
+  const going = p > 0.42 && p < 0.97
+  on(el, '.cta', p > 0.34 && p < 0.4)
+  on(el, '.cta', going, 'done')
+  say(el, '.cta', going ? 'You’re going' : 'Join ride')
+  say(el, '.going', `${going ? 6 : 5} of 8 going`)
+  on(el, '.new', going)
+}
+export const JoinScene = () => (
+  <Scene draw={join} seconds={7} still={0.7} className="card join" label="A hosted ride to Nandi Hills. Tapping Join ride changes it to You're going, and you appear among the riders.">
+    <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Nandi Hills sunrise</p><small>Hosted by Asha · 6:00 AM</small></div></div>
+    <span className="cta">Join ride</span>
+    <p>Meet at Hebbal flyover</p><p>Steady · about 54 km</p>
+    <p className="going">5 of 8 going</p><div className="faces">{['A', 'K', 'M', 'D', 'S'].map((l) => <b key={l}>{l}</b>)}<b className="new">R</b></div>
+  </Scene>
+)
+
+// What others see: the first and last 500 m are gone.
+const trim: Draw = (p, el) => {
+  const cut = ease(part(p, 0.3, 0.5)) - ease(part(p, 0.92, 1))
+  el.querySelectorAll('.casing,.route').forEach((r) => { r.setAttribute('stroke-dasharray', `${1 - 0.3 * cut} 2`); r.setAttribute('stroke-dashoffset', String(-0.15 * cut)) })
+  on(el, '.homes', cut > 0.5)
+  say(el, '.line span', cut > 0.5 ? 'What others see' : 'What you see')
+}
+export const TrimScene = () => (
+  <Scene draw={trim} seconds={8} still={0.7} className="half" label="A shared ride with its first and last stretch removed, so its start and end stay hidden.">
+    <Map road={SHARED}><Route road={SHARED} /><g className="homes"><circle cx="72" cy="286" r="34" /><circle cx="286" cy="156" r="34" /></g></Map>
+    <p className="line line--light"><span>What you see</span></p>
+  </Scene>
+)
