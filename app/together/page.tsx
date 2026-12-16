@@ -9,7 +9,7 @@ export default function Page() {
       <Panel size="panel--side" tone="yellow" title="Host a ride, or join one" scene={<JoinScene />}><p>Set a meeting point, a time and a pace. Others join in one tap.</p><p>Explore also shows rides other riders made public, and any stop on them can go on your wishlist.</p></Panel>
       <Panel size="panel--half" tone="asphalt" bleed title="Nobody gets left behind" scene={<GroupScene />}><p>Everyone in the group is on one map, with one line to say who has dropped back. Nothing to tap.</p></Panel>
       <Panel size="panel--half" tone="sand" title="The group's ride, and yours" scene={<NumbersScene />}><p>Back home, see how the group did together, then each rider's own numbers.</p></Panel>
-      <Panel size="panel--side" title="Where you live stays yours" bleed scene={<TrimScene />}><p>The first and last 500 m of every ride you share are removed, and so is anything inside your privacy zones.</p><p>Friends only, or public: you choose for your page and for each ride.</p></Panel>
+      <Panel size="panel--side" title="Where you live stays yours" bleed scene={<TrimScene />}><p>The first and last 500 m of every ride you share are removed unless you turn that off, and so is anything inside your privacy zones.</p><p>Friends only, or public: you choose for your page and for each ride.</p></Panel>
       <Next href="/on-the-road" text="From the start" title="On the road" /><Arrive />
     </main><Footer /></>
 }
