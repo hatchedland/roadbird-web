@@ -4,7 +4,7 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL('https://roadbird.app'),
   title: { default: 'Roadbird: ride, mark the places worth stopping for, find them again', template: '%s · Roadbird' },
-  description: 'A ride app for motorcycles and scooters, built around the places you stop. Coming soon to iPhone and Android.',
+  description: 'A ride app for motorcycles and scooters, built around the places you stop. Join the community while we build it for iPhone and Android.',
   icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
   openGraph: { siteName: 'Roadbird', images: '/icon-512.png' },
 }

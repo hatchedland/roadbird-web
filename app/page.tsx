@@ -1,11 +1,11 @@
-import { Arrive, Footer, Nav, Panel, Road, Stores } from '@/components/ui'
+import { Arrive, Footer, Join, Nav, Panel, Road } from '@/components/ui'
 import { GroupScene, PhotosScene, RidingScene, WeatherScene } from '@/components/scenes'
 
 export default function Home() {
   return <>
     <header className="top"><Nav />
       <div className="hero wrap">
-        <div><h1>Remember every place worth stopping for</h1><p>Roadbird is a ride app for motorcycles and scooters. One tap marks a spot while you ride. Back home, the whole ride is waiting.</p><Stores /></div>
+        <div><h1>Remember every place worth stopping for</h1><p>Roadbird is a ride app for motorcycles and scooters. One tap marks a spot while you ride. Back home, the whole ride is waiting.</p><Join /></div>
         <RidingScene />
       </div></header><Road />
     <main id="main" className="panels wrap">

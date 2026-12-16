@@ -33,9 +33,9 @@ p, h1, h2, dl, dd, ul { margin: 0; padding: 0; }
     @keyframes cross { to { left: 88vw; } }
   }
 }
-.stores { display: flex; flex-wrap: wrap; gap: .65rem; list-style: none; }
-.store { display: flex; align-items: center; gap: .65rem; padding: .6rem 1.1rem .6rem .85rem; border-radius: 14px; background: var(--yellow); color: var(--asphalt); line-height: 1.15; }
-.store svg { width: 25px; height: 25px; } .store small { display: block; font-size: .78rem; font-weight: 500; } .store strong { font-stretch: 112%; font-size: 1.08rem; }
+.community { display: inline-flex; align-items: center; gap: .75rem; padding: .7rem 1.35rem .7rem 1.05rem; border-radius: 14px; background: var(--yellow); color: var(--asphalt); line-height: 1.2; text-decoration: none; }
+.community svg { width: 28px; height: 28px; flex: none; } .community small { display: block; font-size: .85rem; font-weight: 500; } .community strong { font-stretch: 112%; font-size: 1.12rem; }
+.community:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Panels: text and one piece of the app, filled edge to edge */
 .panels { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); padding-top: var(--gap); padding-bottom: var(--gap); }
@@ -58,8 +58,8 @@ a.panel:hover .more { text-decoration-thickness: 4px; }
 .next { grid-column: span 12; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem clamp(1.4rem, 2.8vw, 2.4rem); border-radius: 28px; background: var(--asphalt); color: var(--chalk); text-decoration: none; font-stretch: 115%; font-weight: 800; font-size: clamp(1.2rem, 2.4vw, 1.7rem); line-height: 1.15; }
 .next small { display: block; font: 500 .95rem/1.4 "Archivo", sans-serif; opacity: .75; } .next svg { width: 34px; flex: none; }
 .arrive { grid-column: span 12; display: flex; flex-wrap: wrap; gap: 1.25rem 3rem; align-items: center; justify-content: space-between; border-radius: 28px; background: var(--yellow); padding: clamp(1.6rem, 3.4vw, 2.75rem); }
-.arrive h2 { font-stretch: 125%; font-weight: 900; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; } .arrive p { margin-top: .4rem; }
-.arrive .store { background: var(--asphalt); color: var(--chalk); }
+.arrive h2 { font-stretch: 125%; font-weight: 900; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; } .arrive p { margin-top: .5rem; max-width: 34rem; }
+.arrive .community { background: var(--asphalt); color: var(--chalk); } .arrive .community:focus-visible { outline-color: var(--asphalt); }
 footer { background: var(--asphalt); color: rgba(246, 243, 234, .75); padding: 1.6rem 0; font-size: .93rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; } footer a { padding: .4rem 0; }
 footer .credit { flex-basis: 100%; font-size: .85rem; }
@@ -129,7 +129,7 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
 .numbers dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; margin-top: 2em; } .numbers dt { font-size: 1.35em; color: var(--muted); } .numbers dd { font-size: 2.3em; font-weight: 800; font-stretch: 110%; font-variant-numeric: tabular-nums; }
 
 .join__top { display: flex; gap: 1.2em; align-items: center; } .date { flex: none; width: 5.2em; border-radius: 1.2em; background: var(--asphalt); color: var(--yellow); text-align: center; font-weight: 700; padding: .7em 0 .5em; } .date b { display: block; color: var(--chalk); font-size: 2.4em; line-height: 1; font-weight: 900; font-stretch: 115%; }
-.cta { display: grid; place-items: center; margin: 1em 0 .8em; height: 3.1em; border-radius: 9em; background: var(--yellow); font-weight: 800; font-size: 1.7em; transition: .25s; } .cta.on { transform: scale(.96); } .cta.done { background: var(--asphalt); color: var(--chalk); }
+.cta { display: grid; place-items: center; margin: 1em 0 .8em; height: 3.1em; border-radius: 9em; background: var(--yellow); font-weight: 800; font-size: 1.7em; transition: .25s; } .cta.on { transform: scale(.96); } .scene .cta.done { background: var(--asphalt); color: #F6F3EA; }
 .scene .going { font-weight: 800; margin-top: .9em; } .faces { display: flex; gap: .7em; margin-top: .8em; } .faces b { width: 2.6em; height: 2.6em; font-size: 1.5em; border-radius: 50%; display: grid; place-items: center; background: var(--asphalt); color: var(--yellow); } .faces .new { background: var(--yellow); color: var(--asphalt); transform: scale(0); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); } .faces .new.on { transform: none; }
 
 /* Privacy and terms */
