@@ -129,16 +129,20 @@
       display: flex;
       justify-content: center;
     }
+    .hero .phone { position: relative; z-index: 1; }
     .hero .stone {
-      width: min(100%, 300px);
-      aspect-ratio: 3 / 4.2;
-      z-index: 1;
+      position: absolute;
+      z-index: 2;
+      bottom: 2rem;
+      left: calc(50% - 262px);
+      width: 136px;
+      aspect-ratio: 3 / 4.1;
     }
     .hero .stone__cap {
-      padding: 2.6rem 1rem 1.1rem;
+      padding: 1.5rem .5rem .5rem;
       font-stretch: 125%;
       font-weight: 800;
-      font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+      font-size: 1rem;
       letter-spacing: .04em;
     }
     .hero .stone__body {
@@ -146,16 +150,25 @@
       flex-direction: column;
       justify-content: center;
       gap: .25rem;
-      padding: 1rem;
+      padding: .5rem;
     }
-    .stone__place { font-weight: 700; font-size: 1.15rem; letter-spacing: .06em; }
+    .stone__place { font-weight: 700; font-size: .72rem; letter-spacing: .06em; }
     .stone__km {
       font-stretch: 125%;
       font-weight: 900;
-      font-size: clamp(4rem, 9vw, 6rem);
+      font-size: 3rem;
       line-height: 1;
     }
-    .stone__unit { font-stretch: 125%; font-weight: 700; font-size: 1rem; color: var(--muted); }
+
+    /* App screens in a plain phone. */
+    .phone {
+      width: min(100%, 300px);
+      padding: 9px;
+      border-radius: 50px;
+      background: #0B0A09;
+      box-shadow: 0 0 0 1.5px #4A463C, 0 28px 50px -22px rgba(27, 26, 23, .55);
+    }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 41px; }
 
     /* The road down the page: each section is a stop on it. */
     .ride {
@@ -188,13 +201,14 @@
       gap: clamp(1.5rem, 5vw, 4.5rem);
       padding: clamp(3rem, 6vw, 4.5rem) 0;
     }
+    .stop--shot { grid-template-columns: var(--road) minmax(0, 1fr) 300px; align-items: center; }
     .stop__marker {
       position: relative;
       justify-self: end;
       margin-right: -34px;
       width: 68px;
       height: 92px;
-      align-self: start;
+      align-self: center;
     }
     .stop__marker .stone { height: 100%; box-shadow: inset -5px 0 0 rgba(27, 26, 23, .07), 0 8px 0 -4px rgba(0, 0, 0, .3); }
     .stop__marker .stone__cap { height: 30px; }
@@ -242,21 +256,28 @@
       font-size: .95rem;
     }
     footer div { max-width: 72rem; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .credits { order: 3; flex-basis: 100%; font-size: .85rem; }
     footer img { width: 28px; height: 28px; border-radius: 7px; vertical-align: middle; margin-right: .6rem; }
 
+    /* No room beside the phone: the stone would cover its buttons. */
+    @media (max-width: 1080px) { .hero .stone { display: none; } }
     @media (max-width: 760px) {
       :root { --road: 44px; }
       .hero__inner { grid-template-columns: 1fr; }
       .domain { margin-bottom: 2.5rem; }
       .hero__text { padding-bottom: 0; }
       .hero__road { padding-top: 1rem; }
-      .hero .stone { width: 220px; }
+      .hero .phone { width: 250px; }
       .ride::before { background-size: 4px 40px, auto; }
       .stop { gap: 0; padding-left: .25rem; }
       .stop__marker { width: 52px; height: 70px; margin-right: -26px; }
       .stop__marker .stone__cap { height: 22px; }
       .stop__marker .stone__body { font-size: 1.05rem; }
+      .stop__marker { align-self: start; }
       .stop__text { padding-left: 2.25rem; }
+      .stop--shot { grid-template-columns: var(--road) minmax(0, 1fr); }
+      .stop--shot .phone { grid-column: 2; width: min(100% - 2.25rem, 250px); margin: 2rem 0 0 2.25rem; padding: 7px; border-radius: 42px; }
+      .stop--shot .phone img { border-radius: 35px; }
     }
   </style>
 </head>
@@ -278,13 +299,13 @@
           </li>
         </ul>
       </div>
-      <div class="hero__road" aria-hidden="true">
-        <div class="stone">
-          <div class="stone__cap">ROADBIRD</div>
+      <div class="hero__road">
+        <div class="phone"><img src="img/riding.webp" width="660" height="1435" alt="The riding screen: 54 km/h in large numbers, the road ridden in yellow on a dark map, and one big Mark spot button."></div>
+        <div class="stone" aria-hidden="true">
+          <div class="stone__cap">KM</div>
           <div class="stone__body">
             <span class="stone__place">NEXT SPOT</span>
             <span class="stone__km">12</span>
-            <span class="stone__unit">km</span>
           </div>
         </div>
       </div>
@@ -292,30 +313,42 @@
   </header>
 
   <main class="ride">
-    <section class="stop" aria-labelledby="leave">
+    <section class="stop stop--shot" aria-labelledby="leave">
       <div class="stop__marker" aria-hidden="true"><div class="stone"><div class="stone__cap"></div><div class="stone__body">0<span>km</span></div></div></div>
       <div class="stop__text">
         <h2 id="leave">Know before you leave</h2>
-        <p>See the weather for the next six hours, and how long the ride really takes at your own pace, stops included, not just the time the map gives you.</p>
-        <p>If you'd arrive after dark, Roadbird tells you when to leave to make it in daylight.</p>
+        <p>See what the next twelve hours hold: rain, storms, wind, heat and nightfall, laid out along a road. Roadbird tells you what to do about it, like packing your rain gear.</p>
+        <p>It works out how long the ride really takes at your own pace, stops included. If you'd arrive after dark, it tells you when to leave to make it in daylight.</p>
       </div>
+      <div class="phone"><img src="img/home.webp" width="660" height="1435" alt="The Roadbird home screen: rain from the evening, a reminder to pack rain gear, nearby wishlist places and a Start ride button." loading="lazy"></div>
     </section>
 
     <section class="stop" aria-labelledby="road">
       <div class="stop__marker" aria-hidden="true"><div class="stone"><div class="stone__cap"></div><div class="stone__body">23<span>km</span></div></div></div>
       <div class="stop__text">
         <h2 id="road">Mark a spot without looking</h2>
-        <p>One big button saves where you are. Name it later, over chai. The riding screen shows your speed, the road ahead and the weather coming, and nothing that needs your attention.</p>
+        <p>One big button saves where you are. Name it later, over chai. The riding screen shows your speed, the road behind you and the weather coming, and nothing that needs your attention.</p>
         <p>Hold SOS for two seconds to call for help and send your exact location.</p>
       </div>
     </section>
 
-    <section class="stop" aria-labelledby="photos">
+    <section class="stop stop--shot" aria-labelledby="photos">
       <div class="stop__marker" aria-hidden="true"><div class="stone"><div class="stone__cap"></div><div class="stone__body">61<span>km</span></div></div></div>
       <div class="stop__text">
         <h2 id="photos">Every photo finds its ride</h2>
-        <p>Photos and videos you take between Start and End go into an album for that ride. Back home, the ride plays back as a trail: each stop with its photos, joined by the road you rode between them.</p>
+        <p>Photos and videos you take between Start and End belong to that ride. Each ride opens with them, with the road you rode drawn beside them.</p>
+        <p>See where you went, how long it took and who came along.</p>
       </div>
+      <div class="phone"><img src="img/rides.webp" width="660" height="1435" alt="A list of rides, each with its photos, a small drawing of the route, the distance, the places and the riders who came along." loading="lazy"></div>
+    </section>
+
+    <section class="stop stop--shot" aria-labelledby="map">
+      <div class="stop__marker" aria-hidden="true"><div class="stone"><div class="stone__cap"></div><div class="stone__body">84<span>km</span></div></div></div>
+      <div class="stop__text">
+        <h2 id="map">Tap the road, get the memory</h2>
+        <p>Open the ride's map and every stop is on it. Tap one for the photos you took there, or tap a note for the songs you played on that stretch.</p>
+      </div>
+      <div class="phone"><img src="img/stop.webp" width="660" height="1435" alt="A ride on the map from Bengaluru to Nandi Hills, with the photos from one stop open below it." loading="lazy"></div>
     </section>
 
     <section class="stop" aria-labelledby="wishlist">
@@ -326,12 +359,24 @@
       </div>
     </section>
 
-    <section class="stop" aria-labelledby="friends">
+    <section class="stop stop--shot" aria-labelledby="explore">
+      <div class="stop__marker" aria-hidden="true"><div class="stone"><div class="stone__cap"></div><div class="stone__body">122<span>km</span></div></div></div>
+      <div class="stop__text">
+        <h2 id="explore">Find the next ride</h2>
+        <p>Explore shows rides other riders made public and the places they stopped. Add any of them to your wishlist.</p>
+        <p>Host a ride with a meeting point, a time and a pace, or join one near you.</p>
+      </div>
+      <div class="phone"><img src="img/hosted.webp" width="660" height="1435" alt="A ride to Nandi Hills hosted by another rider, with a Join ride button, the date, the meeting point and the pace." loading="lazy"></div>
+    </section>
+
+    <section class="stop stop--shot" aria-labelledby="friends">
       <div class="stop__marker" aria-hidden="true"><div class="stone"><div class="stone__cap"></div><div class="stone__body">140<span>km</span></div></div></div>
       <div class="stop__text">
-        <h2 id="friends">Ride with your friends</h2>
-        <p>Share rides, follow a friend's ride live, and add the places they found to your own wishlist. The first and last 500 m of every shared ride stay hidden, so where you live does too.</p>
+        <h2 id="friends">Ride together</h2>
+        <p>Start a ride with friends and see where everyone is, without touching your phone. Back home, compare the group's numbers with each rider's.</p>
+        <p>You choose who sees your rides. The first and last 500 m of every ride you share stay hidden, so where you live does too.</p>
       </div>
+      <div class="phone"><img src="img/page.webp" width="660" height="1435" alt="A finished ride with its photo and route, and the numbers for the whole group of three or for each rider." loading="lazy"></div>
     </section>
 
     <section class="stop" aria-labelledby="offline">
@@ -361,6 +406,7 @@
   <footer>
     <div>
       <span><img src="icon-512.png" alt="">Roadbird</span>
+      <span class="credits">App screens show demo riders. Photos: <a href="https://commons.wikimedia.org/wiki/File:Nandi_hills_breathtaking_sky_view.jpg">Nandi Hills</a> by Zlanat123 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Rural_roads_of_India_Munnar_Kerala_Western_Ghats_May_2014.png">Munnar road</a> by Vinoth Chandar (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), cropped.</span>
       <span><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a> · © 2026 Roadbird</span>
     </div>
   </footer>
