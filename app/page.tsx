@@ -12,7 +12,7 @@ export default function Home() {
       <Panel href="/on-the-road" more="See it on the road" size="panel--side" tone="yellow" title="Know what the road will do" scene={<WeatherScene />}>
         <p>The next twelve hours, drawn as a road. Roadbird tells you what to pack and when to leave to arrive in daylight.</p></Panel>
       <Panel href="/after-the-ride" more="See what's kept" size="panel--half" tone="sand" title="Every photo finds its ride" scene={<PhotosScene />}>
-        <p>Photos you take between Start and End land on the ride, next to the road you rode.</p></Panel>
+        <p>Add your photos after the ride. Each one lands on the road where you took it.</p></Panel>
       <Panel href="/together" more="See riding together" size="panel--half" tone="asphalt" bleed title="Ride as a group, look at the road" scene={<GroupScene />}>
         <p>Everyone is on one map. One quiet line tells you who has dropped behind.</p></Panel>
       <Arrive />
