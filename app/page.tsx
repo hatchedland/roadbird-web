@@ -5,7 +5,7 @@ export default function Home() {
   return <>
     <header className="top"><Nav />
       <div className="hero wrap">
-        <div><h1>Remember every place worth stopping for</h1><p>Roadbird is a ride app for motorcycles and scooters. One tap marks a spot while you ride. Back home, the whole ride is waiting.</p><Join /></div>
+        <div><h1>Remember every place worth stopping for</h1><p>Roadbird is a ride app for motorcycles and scooters. Say “Mark spot” as you ride and keep your eyes on the road. Back home, the whole ride is waiting.</p><Join /></div>
         <RidingScene />
       </div></header><Road />
     <main id="main" className="panels wrap">

@@ -34,31 +34,35 @@ const Dot = ({ className, name, letter }: { className: string; name?: string; le
   </g>
 )
 
-// The riding screen: speed, road, and one tap on Mark spot.
+// The riding screen: Mark spot by voice at speed; stop, and the big button grows between Pause and End.
 const riding: Draw = (p, el) => {
-  const d = 0.06 + 0.86 * p
+  const ride = p < 0.6 ? p : 0.6 + 0.1 * (1 - (1 - part(p, 0.6, 0.72)) ** 2)
+  const d = 0.06 + 0.86 * ride / 0.7
   reveal(el, '.casing,.route', d)
   along(el, '.map__main', '.me', d)
-  along(el, '.map__main', '.spot', 0.06 + 0.86 * 0.45)
-  say(el, '.speed b', String(Math.round(52 + 9 * Math.sin(p * 11))))
-  say(el, '.km', (12.4 + p * 2.6).toFixed(1))
-  on(el, '.mark', p > 0.42 && p < 0.47)
-  on(el, '.spot', p > 0.45)
-  on(el, '.saved', p > 0.47 && p < 0.74)
+  along(el, '.map__main', '.spot', 0.06 + 0.86 * 0.38 / 0.7)
+  const speed = p < 0.6 ? 52 + 9 * Math.sin(p * 11) : (52 + 9 * Math.sin(6.6)) * (1 - part(p, 0.6, 0.71))
+  say(el, '.speed b', String(Math.round(speed)))
+  say(el, '.km', (12.4 + ride * 3.7).toFixed(1))
+  on(el, '.voice', p > 0.26 && p < 0.42)
+  on(el, '.spot', p > 0.37)
+  on(el, '.saved', p > 0.37 && p < 0.58)
+  on(el, '.riding__keys', p < 0.74, 'moving')
   q(el, '.scene__in').style.opacity = String(Math.min(1, part(p, 0, 0.03), 1 - part(p, 0.97, 1)))
 }
 export const RidingScene = () => (
-  <Scene draw={riding} seconds={11} still={0.6} className="riding" label="The riding screen: your speed in large numbers, the road behind you in yellow. One tap on Mark spot drops a pin.">
+  <Scene draw={riding} seconds={12} still={0.4} className="riding" label="The riding screen at speed: the rider says Mark spot in Roadbird, a pin drops and Spot saved shows. When the bike stops, Pause and End become circles and a big Mark spot button grows between them.">
     <Map dark><Route /><Pin className="spot" fill="#6B3FA0"><Star /></Pin><Dot className="me" /></Map>
     <div className="riding__band">
       <p className="speed"><b>54</b><small>km/h</small></p>
       <p className="riding__stats"><span><b className="km">12.4</b> km</span><span><b>0:21</b> h</span><span className="dim">27° · Clear</span></p>
     </div>
     <p className="saved">Spot saved<small>Name it later</small></p>
-    <div className="riding__keys">
-      <i className="key"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></i>
-      <span className="mark">Mark spot</span>
-      <i className="key key--end"><svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6" /></svg></i>
+    <p className="voice">“Mark spot in Roadbird”</p>
+    <div className="riding__keys moving">
+      <i className="key"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg><b>Pause</b></i>
+      <span className="mark"><span>Mark spot</span></span>
+      <i className="key key--end"><svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6" /></svg><b>End</b></i>
     </div>
   </Scene>
 )
