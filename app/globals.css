@@ -80,6 +80,8 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
 .map .pin path, .map .note path { stroke-linecap: round; } .map .pin path:first-child { fill: var(--violet); } .map .pin path + path { fill: #fff; }
 .pin, .pop { transform: scale(0); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); } .on > .pin, .on > .pop { transform: scale(1.15); }
 .note circle { fill: var(--asphalt); stroke: #fff; stroke-width: 3; } .map .note path { stroke: #fff; stroke-width: 2; fill: #fff; }
+.map .alt { stroke: rgba(27, 26, 23, .32); stroke-width: 6.5; transition: stroke .4s, stroke-width .4s; } .map .alt--casing { stroke: transparent; stroke-width: 11; }
+.map .alt.picked { stroke: var(--yellow); } .map .alt--casing.picked { stroke: var(--asphalt); }
 .dot { fill: #3B82F6; stroke: #fff; stroke-width: 3.5; } .dot--rider { fill: var(--yellow); stroke: var(--asphalt); }
 .dot__letter { font-weight: 800; font-size: 14px; fill: var(--asphalt); } .dot__name { font-weight: 700; font-size: 13px; fill: #fff; paint-order: stroke; stroke: #23211D; stroke-width: 4px; }
 .card { background: #fff; border-radius: 2.4em; padding: 2em; box-shadow: 0 1.4em 3em -1.6em rgba(27, 26, 23, .5); }
@@ -97,7 +99,7 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
 .key b { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; font-size: 1.75em; font-weight: 800; font-stretch: 115%; color: var(--yellow); transition: max-width .3s, opacity .15s; } .key--end b { color: #FF8A78; }
 .moving .key { flex-basis: calc(50% - .6em); transition-delay: .05s; } .moving .key b { max-width: 5em; opacity: 1; transition-delay: .2s; }
 .scene .voice { position: absolute; inset: auto auto 9.6em 50%; transform: translate(-50%, .6em); opacity: 0; background: #34312A; color: var(--chalk); font-weight: 700; padding: .6em 1.2em; border-radius: 1.2em; white-space: nowrap; transition: .3s; } .scene .voice.on { opacity: 1; transform: translate(-50%, 0); }
-@media (prefers-reduced-motion: reduce) { .mark, .mark span, .key, .key b { transition: opacity .2s !important; } }
+@media (prefers-reduced-motion: reduce) { .mark, .mark span, .key, .key b { transition: opacity .2s !important; } .map .alt { transition: none; } }
 .scene .saved { position: absolute; inset: 8.6em auto auto 50%; transform: translate(-50%, -1em); opacity: 0; background: #fff; color: var(--asphalt); font-weight: 700; padding: .6em 1.3em; border-radius: 1.2em; text-align: center; white-space: nowrap; transition: .3s; } .scene .saved.on { opacity: 1; transform: translate(-50%, 0); } .scene .saved small { font-weight: 500; }
 
 .weather { overflow: hidden; } .weather__top { display: flex; justify-content: space-between; align-items: center; } .weather .title { font-size: 2.5em; font-weight: 900; font-stretch: 125%; }

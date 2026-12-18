@@ -34,7 +34,7 @@ const Dot = ({ className, name, letter }: { className: string; name?: string; le
   </g>
 )
 
-// The riding screen: Mark spot by voice at speed; stop, and the big button grows between Pause and End.
+// The riding screen: Mark spot by voice at speed; stop, and the big button grows between Back and End.
 const riding: Draw = (p, el) => {
   const ride = p < 0.6 ? p : 0.6 + 0.1 * (1 - (1 - part(p, 0.6, 0.72)) ** 2)
   const d = 0.06 + 0.86 * ride / 0.7
@@ -51,7 +51,7 @@ const riding: Draw = (p, el) => {
   q(el, '.scene__in').style.opacity = String(Math.min(1, part(p, 0, 0.03), 1 - part(p, 0.97, 1)))
 }
 export const RidingScene = () => (
-  <Scene draw={riding} seconds={12} still={0.4} className="riding" label="The riding screen at speed: the rider says Mark spot in Roadbird, a pin drops and Spot saved shows. When the bike stops, Pause and End become circles and a big Mark spot button grows between them.">
+  <Scene draw={riding} seconds={12} still={0.4} className="riding" label="The riding screen at speed: the rider says Mark spot in Roadbird, a pin drops and Spot saved shows. When the bike stops, Back and End become circles and a big Mark spot button grows between them.">
     <Map dark><Route /><Pin className="spot" fill="#6B3FA0"><Star /></Pin><Dot className="me" /></Map>
     <div className="riding__band">
       <p className="speed"><b>54</b><small>km/h</small></p>
@@ -60,7 +60,7 @@ export const RidingScene = () => (
     <p className="saved">Spot saved<small>Name it later</small></p>
     <p className="voice">“Mark spot in Roadbird”</p>
     <div className="riding__keys moving">
-      <i className="key"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg><b>Pause</b></i>
+      <i className="key"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg><b>Back</b></i>
       <span className="mark"><span>Mark spot</span></span>
       <i className="key key--end"><svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6" /></svg><b>End</b></i>
     </div>
@@ -85,6 +85,34 @@ export const WeatherScene = () => (
       <div className="hours__road"><i className="rainy" /><i className="night" /></div>
       <div className="hours__row">{HOURS.map((h, i) => <span key={h}>{h}<b>{TEMPS[i]}°</b><em>{i > 3 && i < 8 ? '80%' : ''}</em></span>)}</div>
     </div>
+  </Scene>
+)
+
+// Up to three roads; the one past your spots and other riders' stops turns yellow: the Rider's pick.
+const FASTEST = 'M70 424C124 330 196 214 262 44'
+const PICK = 'M70 424C26 340 64 262 120 214S214 118 262 44'
+const SLOW = 'M70 424C176 384 330 290 302 176S272 92 262 44'
+const routes: Draw = (p, el) => {
+  reveal(el, '.alt', ease(part(p, 0.02, 0.26)))
+  along(el, '.pick-road', '.me', 0)
+  along(el, '.pick-road', '.s1', 0.3)
+  along(el, '.pick-road', '.s2', 0.58)
+  on(el, '.s1', p > 0.3 && p < 0.97)
+  on(el, '.s2', p > 0.36 && p < 0.97)
+  const picked = p > 0.5 && p < 0.97
+  el.querySelectorAll('.pick-road').forEach((r) => r.classList.toggle('picked', picked))
+  say(el, '.line span', picked ? 'Rider’s pick · 2 spots on the way · +9 min' : '3 routes to Nandi Hills')
+  q(el, '.scene__in').style.opacity = String(Math.min(part(p, 0, 0.03), 1 - part(p, 0.97, 1)))
+}
+export const RoutesScene = () => (
+  <Scene draw={routes} seconds={9} still={0.7} className="half" label="Three routes to Nandi Hills on a map. The one passing two of your wishlist spots turns yellow: the Rider's pick, 9 minutes longer than the fastest.">
+    <Map road={FASTEST}>
+      <path className="alt" d={SLOW} pathLength={1} /><path className="alt" d={FASTEST} pathLength={1} />
+      <path className="alt alt--casing pick-road" d={PICK} pathLength={1} /><path className="alt pick-road" d={PICK} pathLength={1} />
+      <Pin className="s1" fill="#6B3FA0"><Star /></Pin><Pin className="s2" fill="#6B3FA0"><Star /></Pin>
+      <Dot className="me" />
+    </Map>
+    <p className="line line--light"><span>3 routes to Nandi Hills</span></p>
   </Scene>
 )
 
