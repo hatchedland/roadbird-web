@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description,
   applicationName: 'Roadbird',
   icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
-  openGraph: { type: 'website', siteName: 'Roadbird', locale: 'en_IN', title: 'Say “Mark spot”. Keep riding.', description, images: '/icon-512.png' },
-  twitter: { card: 'summary', title: 'Say “Mark spot”. Keep riding.', description, images: '/icon-512.png' },
+  openGraph: { type: 'website', siteName: 'Roadbird', locale: 'en_IN', title: 'Say “Mark spot”. Keep riding.', description, images: { url: '/og.jpg', width: 1200, height: 630, alt: 'A rider stopped at a viewpoint above Munnar' } },
+  twitter: { card: 'summary_large_image', title: 'Say “Mark spot”. Keep riding.', description, images: { url: '/og.jpg', width: 1200, height: 630, alt: 'A rider stopped at a viewpoint above Munnar' } },
 }
 export const viewport: Viewport = { themeColor: '#1B1A17' }
 

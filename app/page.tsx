@@ -23,6 +23,10 @@ export default function Home() {
         <RidingScene />
       </div></header><Road />
     <main id="main" className="panels wrap">
+      <figure className="moment">
+        <img src="/img/ride-munnar.webp" width={1600} height={900} alt="A rider in a helmet sits on his motorcycle at a roadside wall, looking out over misty green hills in Munnar." />
+        <figcaption><Icon name="spot.png" /><span><b>Viewpoint above Munnar</b>Saved at 6:40 am · named over chai</span></figcaption>
+      </figure>
       <Chapter time="7:00 pm" line="That song was playing when the valley opened up." title="The ride, kept whole" tone="sand" href="/after-the-ride" scene={<MemoryScene />} bleed>
         <IconList label="Kept on the road where it happened" items={[['spot.png', 'Spots'], ['photo.svg', 'Photos'], ['song.svg', 'Songs'], ['friends.png', 'Who came']]} />
       </Chapter>
@@ -49,10 +53,10 @@ export default function Home() {
           </div>
           <div className="step__scene"><JoinScene /></div>
         </div>
-        <div className="step step--line">
-          <p className="chapter__time">Sunday, on the road</p>
-          <p>One map, one quiet line: <b>“Asha 1.4 km behind.”</b></p>
-        </div>
+        <figure className="step step--photo">
+          <img src="/img/ride-group.webp" width={1600} height={700} loading="lazy" alt="Five riders in helmets ride in a line along an open highway, one of them waving." />
+          <figcaption><p className="chapter__time">Sunday, on the road</p><p>One map, one quiet line: <b>“Asha 1.4 km behind.”</b></p></figcaption>
+        </figure>
         <div className="step step--flip">
           <div className="step__text">
             <p className="chapter__time">Sunday evening</p>
