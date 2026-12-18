@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Arrive, Chapter, Feature, Footer, Icon, IconList, Join, Nav, Photo, Road } from '@/components/ui'
+import { Arrive, Feature, Footer, Icon, IconList, Join, Nav, Photo, Road } from '@/components/ui'
 import { communityRiders } from '@/lib/riders'
-import { GroupScene, JoinScene, NearbyScene, PlanScene, RidingScene, RoutesScene, TrailScene, TrimScene, WeatherScene } from '@/components/scenes'
+import { GroupScene, JoinScene, PlanScene, RidingScene, TrailScene } from '@/components/scenes'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
@@ -30,18 +30,11 @@ export default function Home() {
         </div>
       </div></header><Road />
     <main id="main" className="panels wrap">
-      <nav className="arc" aria-label="A group ride, start to finish">
-        <a href="#before"><Icon name="time.svg" /><span><b>Before</b>Plan the stops</span></a>
-        <a href="#near"><Icon name="spot.png" /><span><b>Near you</b>Stops riders loved</span></a>
-        <a href="#ride"><Icon name="friends.png" /><span><b>On the road</b>One map, eyes up</span></a>
-        <a href="#after"><Icon name="photo.svg" /><span><b>After</b>Everyone’s story</span></a>
-      </nav>
 
       <Feature id="before" tone="yellow" time="Before · Saturday night" line="Who knows a good chai stop on the way?" title="Plan the stops together" href="/together"
         photo={<Photo src="/img/plan-phone.webp" w={900} h={1350} alt="A rider in a helmet, stopped on his motorcycle at the edge of a field, checks his phone." place="Hebbal flyover" from="Meeting point · 5:30 am" />}
         scene={<PlanScene />}>
         <p>Riders who joined suggest stops and roads, and vote. The host picks what goes on the route.</p>
-        <IconList label="What a hosted ride says" items={[['spot.png', 'Meeting point'], ['time.svg', 'Time'], ['pace.svg', 'Pace'], ['friends.png', '8 seats']]} />
       </Feature>
 
       <section id="near" className="feature feature--feed" aria-labelledby="near-title">
@@ -52,7 +45,6 @@ export default function Home() {
           <p>Explore shows the places riders marked on rides they shared, nearest first, and who’s out riding now. Ride there, or host a ride to it.</p>
           <Link className="more" href="/together">More about this</Link>
         </div>
-        <div className="feature__scene"><NearbyScene /></div>
         <div className="feed" role="list" aria-label="From rides riders shared">
           <div role="listitem"><Photo src="/img/stop-kmstone.webp" w={900} h={1200} alt="A smiling rider in riding gear sits on a km-stone beside an empty mountain highway." place="Km-stone on the Leh road" from="From Ashish’s ride" /></div>
           <div role="listitem"><Photo src="/img/stop-meadow.webp" w={900} h={1350} alt="A rider leans on his motorcycle in a meadow at the edge of a pine forest, helmet on the mirror." place="Meadow off the forest road" from="From Meera’s ride" /></div>
@@ -87,17 +79,9 @@ export default function Home() {
         <IconList label="Kept on the road where it happened" items={[['spot.png', 'Spots'], ['photo.svg', 'Photos'], ['song.svg', 'Songs'], ['friends.png', 'Who came']]} />
       </Feature>
 
-      <Chapter size="panel--half" time="Every ride" title="Leave before the rain" tone="sand" href="/on-the-road" scene={<WeatherScene />}>
-        <p>When to leave to beat the rain and the dark.</p>
-      </Chapter>
-      <Chapter size="panel--half" bleed time="Every ride" title="Take the road past your places" href="/on-the-road" scene={<RoutesScene />}>
-        <p>The road past your wishlist, if it’s not much longer.</p>
-      </Chapter>
-
-      <Chapter flip bleed time="Always" line="Share the road you loved, not the gate you left from." title="Your home stays yours" href="/together" scene={<TrimScene />}>
-        <p>Shared rides hide their first and last 500 m, and your privacy zones.</p>
-      </Chapter>
       <ul className="promises" aria-label="Also">
+        <li><Icon name="rain.svg" /><span><b>Rain on the way?</b> It tells you when to leave.</span></li>
+        <li><Icon name="home.svg" /><span><b>Your home stays hidden.</b> Shared rides skip the first and last 500 m.</span></li>
         <li><Icon name="no-signal.svg" /><span><b>No signal?</b> It keeps recording.</span></li>
         <li><Icon name="call.svg" /><span><b>SOS:</b> hold for 2 s, call 112.</span></li>
       </ul>
