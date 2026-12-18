@@ -22,7 +22,6 @@ export default function Home() {
           <h1>Ride together. Remember it together.</h1>
           <p>Plan the stops with your gang, ride on one map, and come home with everyone’s spots on the same road.</p>
           <Join />
-          <p className="hero__fine">Small on purpose: 8 riders a ride. When it’s full, it’s full.</p>
         </div>
         <div className="hero__media">
           <img className="hero__photo" src="/img/gang-hero.webp" width={900} height={1200} fetchPriority="high" alt="Three riders stand by their motorcycles on a tree-lined road, helmets in hand." />
