@@ -68,7 +68,13 @@ export const Join = () => (
   <a className="community" href="https://chat.whatsapp.com/KbCqhhS8Ij9HJz9FYepK4N" target="_blank" rel="noopener noreferrer">
     <WhatsApp /><strong>Join our community<span className="sr"> on WhatsApp</span></strong></a>
 )
-export const Arrive = () => <section className="arrive"><img src="/img/ride-sunset.webp" width={1000} height={1125} loading="lazy" alt="A rider waits on his motorcycle at a hilltop road at sunset." /><div><h2>Ride along with us</h2><p>Not out yet. Join riders on WhatsApp and tell us what you’d want.</p></div><Join /></section>
+/** The end of every page. With community riders, their faces show who's already in. */
+export const Arrive = ({ riders = [] }: { riders?: { name: string; photo: string }[] }) => (
+  <section className="arrive"><img src="/img/ride-sunset.webp" width={1000} height={1125} loading="lazy" alt="A rider waits on his motorcycle at a hilltop road at sunset." />
+    <div><h2>Ride along with us</h2><p>Not out yet. Join riders on WhatsApp and tell us what you’d want.</p>
+      {riders.length > 0 && <p className="crew"><span>{riders.slice(0, 6).map((r) => <img key={r.name} src={r.photo} alt="" />)}</span>{riders.length > 2 ? `${riders[0].name}, ${riders[1].name} and others` : riders.map((r) => r.name).join(' and ')} already ride with us</p>}
+    </div><Join /></section>
+)
 
 export const Footer = ({ animated = true }: { animated?: boolean }) => (
   <footer><div className="wrap">

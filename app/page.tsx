@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Arrive, Chapter, Footer, Icon, IconList, Join, Nav, Road } from '@/components/ui'
+import { communityRiders } from '@/lib/riders'
 import { JoinScene, MemoryScene, RidingScene, RoutesScene, TrailScene, TrimScene, WeatherScene } from '@/components/scenes'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
@@ -10,6 +11,7 @@ export const metadata: Metadata = { alternates: { canonical: '/' } }
  * it's kept, you took the gang back, and everyone's version is on one map. Then: join us.
  */
 export default function Home() {
+  const riders = communityRiders()
   return <>
     <header className="top"><Nav />
       <div className="hero wrap">
@@ -51,7 +53,7 @@ export default function Home() {
             <h3>Host it. They join in one tap.</h3>
             <IconList label="What a hosted ride says" items={[['spot.png', 'Meeting point'], ['time.svg', 'Time'], ['pace.svg', 'Pace'], ['friends.png', 'Friends or public']]} />
           </div>
-          <div className="step__scene"><JoinScene /></div>
+          <div className="step__scene"><JoinScene riders={riders} /></div>
         </div>
         <figure className="step step--photo">
           <img src="/img/ride-group.webp" width={1600} height={700} loading="lazy" alt="Five riders in helmets ride in a line along an open highway, one of them waving." />
@@ -65,7 +67,7 @@ export default function Home() {
             <p>Every rider’s spots and songs on one map. Tap a rider to see it their way.</p>
             <Link className="more" href="/together">More about riding together</Link>
           </div>
-          <div className="step__scene step__scene--map"><TrailScene /></div>
+          <div className="step__scene step__scene--map"><TrailScene riders={riders} /></div>
         </div>
       </section>
 
@@ -76,6 +78,6 @@ export default function Home() {
         <li><Icon name="no-signal.svg" /><span><b>No signal?</b> It keeps recording.</span></li>
         <li><Icon name="call.svg" /><span><b>SOS:</b> hold for 2 s, call 112.</span></li>
       </ul>
-      <Arrive />
+      <Arrive riders={riders} />
     </main><Footer /></>
 }

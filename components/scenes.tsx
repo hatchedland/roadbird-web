@@ -34,6 +34,10 @@ const Dot = ({ className, name, letter }: { className: string; name?: string; le
   </g>
 )
 
+/** A rider's photo when the community gave one, else their initial. */
+export type Face = { name: string; photo?: string }
+const FaceIn = ({ face }: { face: Face }) => face.photo ? <img className="face" src={face.photo} alt="" /> : <>{face.name[0]}</>
+
 // The riding screen: Mark spot by voice at speed; stop, and the big button grows between Back and End.
 const riding: Draw = (p, el) => {
   const ride = p < 0.6 ? p : 0.6 + 0.1 * (1 - (1 - part(p, 0.6, 0.72)) ** 2)
@@ -250,14 +254,18 @@ const join: Draw = (p, el) => {
   say(el, '.going', `${going ? 6 : 5} of 8 going`)
   on(el, '.new', going)
 }
-export const JoinScene = () => (
-  <Scene draw={join} seconds={7} still={0.7} className="card join" label="A hosted ride to Nandi Hills. Tapping Join ride changes it to You're going, and you appear among the riders.">
-    <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Nandi Hills sunrise</p><small>Hosted by Asha · 6:00 AM</small></div></div>
+const JOINED: Face[] = ['Asha', 'Kabir', 'Meera', 'Dev', 'Sana'].map((name) => ({ name }))
+export const JoinScene = ({ riders = [] }: { riders?: Face[] }) => {
+  const faces = [...riders, ...JOINED].slice(0, 5)
+  return (
+  <Scene draw={join} seconds={7} still={0.7} className="card join" label={`A hosted ride to Nandi Hills. Tapping Join ride changes it to You're going, and you appear among the riders.`}>
+    <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Nandi Hills sunrise</p><small>Hosted by {faces[0].name} · 6:00 AM</small></div></div>
     <span className="cta">Join ride</span>
     <p>Meet at Hebbal flyover</p><p>Steady · about 54 km</p>
-    <p className="going">5 of 8 going</p><div className="faces">{['A', 'K', 'M', 'D', 'S'].map((l) => <b key={l}>{l}</b>)}<b className="new">R</b></div>
+    <p className="going">5 of 8 going</p><div className="faces">{faces.map((f) => <b key={f.name}><FaceIn face={f} /></b>)}<b className="new">R</b></div>
   </Scene>
-)
+  )
+}
 
 // What others see: the first and last 500 m are gone.
 const trim: Draw = (p, el) => {
@@ -274,28 +282,34 @@ export const TrimScene = () => (
 )
 
 // A group ride's map afterwards: every rider's spots on one road; a rider's chip shows the ride their way.
-const TRAIL = [['t1', 0.12, 'R', '#3B82F6'], ['t2', 0.3, 'A', '#D9480F'], ['t3', 0.45, 'K', '#2F9E44'], ['t4', 0.6, 'R', '#3B82F6'], ['t5', 0.76, 'A', '#D9480F'], ['t6', 0.9, 'K', '#2F9E44']] as const
-const WHO = ['Group', 'You', 'Asha', 'Kabir'] as const
+// Whose spot each pin is: 0 is you, 1 and 2 the two riders with you.
+const TRAIL = [['t1', 0.12, 0], ['t2', 0.3, 1], ['t3', 0.45, 2], ['t4', 0.6, 0], ['t5', 0.76, 1], ['t6', 0.9, 2]] as const
+const COLOURS = ['#3B82F6', '#D9480F', '#2F9E44']
+const WITH: Face[] = [{ name: 'Asha' }, { name: 'Kabir' }]
 const trail: Draw = (p, el) => {
   reveal(el, '.casing,.route', ease(part(p, 0, 0.14)))
   const pick = p < 0.4 ? 0 : p < 0.55 ? 1 : p < 0.78 ? 2 : p < 0.9 ? 3 : 0
   el.querySelectorAll('.trail__who span').forEach((n, i) => n.classList.toggle('on', i === pick))
-  TRAIL.forEach(([cls, share, letter], i) => {
+  TRAIL.forEach(([cls, share, who], i) => {
     along(el, '.map__main', `.${cls}`, share)
-    const mine = pick === 0 || letter === ['', 'R', 'A', 'K'][pick]
+    const mine = pick === 0 || who === pick - 1
     on(el, `.${cls}`, p > 0.14 + i * 0.03 && p < 0.98 && mine)
   })
   on(el, '.trail__tip', p > 0.6 && p < 0.77)
 }
-export const TrailScene = () => (
-  <Scene draw={trail} seconds={12} still={0.65} className="half tall trail" label="A group ride's map afterwards: every rider's marked spots on the same road. Picking Asha shows only her spots, and her line on one of them: filter coffee at the third hairpin.">
+export const TrailScene = ({ riders = [] }: { riders?: Face[] }) => {
+  const [first, second] = [...riders, ...WITH]
+  const letters = ['R', first.name[0], second.name[0]]
+  return (
+  <Scene draw={trail} seconds={12} still={0.65} className="half tall trail" label={`A group ride's map afterwards: every rider's marked spots on the same road. Picking ${first.name} shows only their spots, and their line on one of them: filter coffee at the third hairpin.`}>
     <Map>
       <Route />
-      {TRAIL.map(([cls, , letter, fill]) => (
-        <g key={cls} className={cls}><g className="pin"><path d="M0 0-10-14A17 17 0 1 1 10-14Z" style={{ fill }} stroke="#fff" strokeWidth="3" /><text y="-22" textAnchor="middle" className="pin__letter">{letter}</text></g></g>
+      {TRAIL.map(([cls, , who]) => (
+        <g key={cls} className={cls}><g className="pin"><path d="M0 0-10-14A17 17 0 1 1 10-14Z" style={{ fill: COLOURS[who] }} stroke="#fff" strokeWidth="3" /><text y="-22" textAnchor="middle" className="pin__letter">{letters[who]}</text></g></g>
       ))}
     </Map>
-    <p className="trail__who">{WHO.map((n) => <span key={n}>{n}</span>)}</p>
-    <p className="drawer trail__tip"><b>“Filter coffee at the third hairpin.”</b><small>Asha · What’s good here</small></p>
+    <p className="trail__who"><span>Group</span><span>You</span>{[first, second].map((f) => <span key={f.name}>{f.photo && <img className="face" src={f.photo} alt="" />}{f.name}</span>)}</p>
+    <p className="drawer trail__tip"><b>“Filter coffee at the third hairpin.”</b><small>{first.name} · What’s good here</small></p>
   </Scene>
-)
+  )
+}
