@@ -13,7 +13,7 @@ export default function Home() {
         <div>
           <p className="kicker">You passed it at 70 km/h.</p>
           <h1>Say “Mark spot”. Keep riding.</h1>
-          <p>The ride app for motorcycles and scooters that remembers every place worth stopping for.</p>
+          <p>The riders’ app that remembers every place worth stopping for.</p>
           <Join />
           <p className="hero__fine">Hands-free with a Bluetooth headset and your phone’s assistant.</p>
         </div>
