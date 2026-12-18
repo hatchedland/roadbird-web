@@ -25,7 +25,7 @@ const Pin = ({ className, x, y, fill, children }: { className?: string; x?: numb
     <g className="pin"><path d="M0 0-10-14A17 17 0 1 1 10-14Z" fill={fill} stroke="#fff" strokeWidth="3" />{children}</g>
   </g>
 )
-const Star = () => <path d="m0-34 2.6 5.4 5.9.8-4.3 4.1 1 5.9L0-21.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z" fill="#fff" transform="translate(0 -1)" />
+const Star = () => <path d="M0.00 -34.60 L1.76 -29.63 L7.04 -29.49 L2.85 -26.27 L4.35 -21.21 L0.00 -24.20 L-4.35 -21.21 L-2.85 -26.27 L-7.04 -29.49 L-1.76 -29.63Z" fill="#fff" strokeLinejoin="round" />
 const Dot = ({ className, name, letter }: { className: string; name?: string; letter?: string }) => (
   <g className={className}>
     <circle r={letter ? 15 : 9} className={letter ? 'dot dot--rider' : 'dot'} />
@@ -66,7 +66,7 @@ export const RidingScene = () => (
     <div className="riding__keys moving">
       <i className="key"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg><b>Back</b></i>
       <span className="mark"><span>Mark spot</span></span>
-      <i className="key key--end"><svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6" /></svg><b>End</b></i>
+      <i className="key key--end"><svg viewBox="0 0 24 24"><path d="M7.5 20.5v-17h10.5l-2.8 4 2.8 4H7.5" /></svg><b>End</b></i>
     </div>
   </Scene>
 )
@@ -206,7 +206,7 @@ const wish: Draw = (p, el) => {
 export const WishScene = () => (
   <Scene draw={wish} seconds={9} still={0.7} className="wish" label="A rider stops at a wishlist place for two minutes, and its star turns into a visited milestone.">
     <div className="wish__mark"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" className="track" /><circle cx="50" cy="50" r="46" className="ring" pathLength={1} transform="rotate(-90 50 50)" /></svg>
-      <svg className="star" viewBox="-12 -38 24 24"><Star /></svg><span className="stone-mini"><span>KM</span><b>98</b></span></div>
+      <svg className="star" viewBox="-12 -39.5 24 24"><Star /></svg><span className="stone-mini"><span>KM</span><b>98</b></span></div>
     <p className="title">Lepakshi temple</p><p className="wish__label">Want to go</p>
     <div className="wish__road"><i className="wish__rider rider" /></div>
   </Scene>
