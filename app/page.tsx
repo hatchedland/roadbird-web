@@ -21,7 +21,11 @@ export default function Home() {
       </div></header><Road />
     <main id="main" className="panels wrap">
       <Chapter time="7:00 pm" line="Four thousand photos, none of them in order." title="The ride, kept whole" tone="sand" href="/after-the-ride" scene={<MemoryScene />} bleed>
-        <p>Spots, photos, songs and who came, each where it happened.</p>
+        <ul className="kept" aria-label="Kept on the road where it happened">
+          {[['spot.png', 'Spots'], ['photo.svg', 'Photos'], ['song.svg', 'Songs'], ['friends.png', 'Who came']].map(([icon, name]) => (
+            <li key={name}><i aria-hidden="true" style={{ ['--icon' as string]: `url(/img/icons/${icon})` }} />{name}</li>
+          ))}
+        </ul>
         <p className="fine">Songs: the Music app on iPhone, any music app on Android.</p>
       </Chapter>
 

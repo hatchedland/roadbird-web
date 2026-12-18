@@ -194,3 +194,8 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
   .step { grid-template-columns: 1fr; } .step--flip .step__text { order: 0; }
   .step--line { grid-template-columns: 1fr; } .step--line .chapter__time { justify-self: start; }
 }
+
+/* A row of the app's own icons in place of a list in a sentence */
+.kept { list-style: none; display: flex; flex-wrap: wrap; gap: .55rem; margin: .5rem 0 .2rem; }
+.kept li { display: flex; align-items: center; gap: .45rem; padding: .45rem .9rem .45rem .65rem; border-radius: 99px; background: rgba(27, 26, 23, .08); font-weight: 700; }
+.kept i { width: 22px; height: 22px; flex: none; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
