@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Arrive, Chapter, Footer, Join, Nav, Road } from '@/components/ui'
+import { Arrive, Chapter, Footer, Icon, IconList, Join, Nav, Road } from '@/components/ui'
 import { JoinScene, MemoryScene, RidingScene, RoutesScene, TrailScene, TrimScene, WeatherScene } from '@/components/scenes'
 
 /**
@@ -21,11 +21,7 @@ export default function Home() {
       </div></header><Road />
     <main id="main" className="panels wrap">
       <Chapter time="7:00 pm" line="Four thousand photos, none of them in order." title="The ride, kept whole" tone="sand" href="/after-the-ride" scene={<MemoryScene />} bleed>
-        <ul className="kept" aria-label="Kept on the road where it happened">
-          {[['spot.png', 'Spots'], ['photo.svg', 'Photos'], ['song.svg', 'Songs'], ['friends.png', 'Who came']].map(([icon, name]) => (
-            <li key={name}><i aria-hidden="true" style={{ ['--icon' as string]: `url(/img/icons/${icon})` }} />{name}</li>
-          ))}
-        </ul>
+        <IconList label="Kept on the road where it happened" items={[['spot.png', 'Spots'], ['photo.svg', 'Photos'], ['song.svg', 'Songs'], ['friends.png', 'Who came']]} />
         <p className="fine">Songs: the Music app on iPhone, any music app on Android.</p>
       </Chapter>
 
@@ -47,7 +43,7 @@ export default function Home() {
             <p className="chapter__time">Saturday night</p>
             <p className="chapter__line">“Who’s coming?”</p>
             <h3>Host it. They join in one tap.</h3>
-            <p>Meeting point, time, pace. Friends only or public.</p>
+            <IconList label="What a hosted ride says" items={[['spot.png', 'Meeting point'], ['time.svg', 'Time'], ['pace.svg', 'Pace'], ['friends.png', 'Friends or public']]} />
           </div>
           <div className="step__scene"><JoinScene /></div>
         </div>
@@ -71,8 +67,8 @@ export default function Home() {
         <p>Shared rides hide their first and last 500 m, and your privacy zones.</p>
       </Chapter>
       <ul className="promises" aria-label="Also">
-        <li><b>No signal?</b> It keeps recording.</li>
-        <li><b>SOS:</b> hold for 2 s, call 112.</li>
+        <li><Icon name="no-signal.svg" /><span><b>No signal?</b> It keeps recording.</span></li>
+        <li><Icon name="call.svg" /><span><b>SOS:</b> hold for 2 s, call 112.</span></li>
       </ul>
       <Arrive />
     </main><Footer /></>

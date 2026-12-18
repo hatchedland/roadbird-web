@@ -47,6 +47,14 @@ export function Chapter({ time, line, title, children, scene, tone = '', size = 
   )
 }
 
+/** One of the app's own icons (public/img/icons), tinted with the text colour. */
+export const Icon = ({ name }: { name: string }) => <i className="icon" aria-hidden="true" style={{ ['--icon' as string]: `url(/img/icons/${name})` }} />
+
+/** A short list of things, each with its icon: only for lists, never for sentences. */
+export const IconList = ({ items, label }: { items: [string, string][]; label: string }) => (
+  <ul className="kept" aria-label={label}>{items.map(([icon, name]) => <li key={name}><Icon name={icon} />{name}</li>)}</ul>
+)
+
 export const Next = ({ href, title, text }: { href: string; title: string; text: string }) => (
   <Link className="next" href={href}><span><small>{text}</small>{title}</span>
     <svg viewBox="0 0 34 24" aria-hidden="true" fill="none" stroke="#F5C400" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12h29M22 3l9 9-9 9" /></svg></Link>
