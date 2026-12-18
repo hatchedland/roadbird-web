@@ -30,6 +30,23 @@ export function Panel({ title, children, scene, size = '', tone = '', bleed, hre
   return href ? <Link className={cls} href={href}>{inner}</Link> : <section className={cls}>{inner}</section>
 }
 
+/** One part of the ride day on the home page: when, what the rider is thinking, and what Roadbird does about it. */
+export function Chapter({ time, line, title, children, scene, tone = '', size = 'panel--side', bleed, flip, href }: {
+  time: string; line?: string; title: string; children: ReactNode; scene: ReactNode; tone?: string; size?: string; bleed?: boolean; flip?: boolean; href: string
+}) {
+  return (
+    <section className={`panel ${size} chapter${flip ? ' chapter--flip' : ''} ${tone}`}>
+      <div className="panel__text">
+        <p className="chapter__time">{time}</p>
+        {line && <p className="chapter__line">“{line}”</p>}
+        <h2>{title}</h2>{children}
+        <Link className="more" href={href}>More about this</Link>
+      </div>
+      <div className={`panel__scene${bleed ? ' panel__scene--bleed' : ''}`}>{scene}</div>
+    </section>
+  )
+}
+
 export const Next = ({ href, title, text }: { href: string; title: string; text: string }) => (
   <Link className="next" href={href}><span><small>{text}</small>{title}</span>
     <svg viewBox="0 0 34 24" aria-hidden="true" fill="none" stroke="#F5C400" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12h29M22 3l9 9-9 9" /></svg></Link>
@@ -40,7 +57,7 @@ export const Join = () => (
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6l-4.5 3.5V17H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM8 10.5h.01M12 10.5h.01M16 10.5h.01" /></svg>
     <span><strong>Join our community</strong><small>on WhatsApp</small></span></a>
 )
-export const Arrive = () => <section className="arrive"><div><h2>Ride along with us</h2><p>Roadbird isn't out yet. Join other riders on WhatsApp, hear how it's going and tell us what you'd want from it.</p></div><Join /></section>
+export const Arrive = () => <section className="arrive"><div><h2>Ride along with us</h2><p>Not out yet. Join riders on WhatsApp and tell us what you’d want.</p></div><Join /></section>
 
 export const Footer = ({ animated = true }: { animated?: boolean }) => (
   <footer><div className="wrap">

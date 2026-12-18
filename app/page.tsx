@@ -1,20 +1,75 @@
-import { Arrive, Footer, Join, Nav, Panel, Road } from '@/components/ui'
-import { GroupScene, PhotosScene, RidingScene, WeatherScene } from '@/components/scenes'
+import Link from 'next/link'
+import { Arrive, Chapter, Footer, Join, Nav, Road } from '@/components/ui'
+import { JoinScene, MemoryScene, RidingScene, RoutesScene, TrailScene, TrimScene, WeatherScene } from '@/components/scenes'
 
+/**
+ * The home page's story (design/marketing/landing-story.md in the app repo): you passed it, you said it,
+ * it's kept, you took the gang back, and everyone's version is on one map. Then: join us.
+ */
 export default function Home() {
   return <>
     <header className="top"><Nav />
       <div className="hero wrap">
-        <div><h1>Remember every place worth stopping for</h1><p>Roadbird is a ride app for motorcycles and scooters. Say “Mark spot” as you ride and keep your eyes on the road. Back home, the whole ride is waiting.</p><Join /></div>
+        <div>
+          <p className="kicker">You passed it at 70 km/h.</p>
+          <h1>Say “Mark spot”. Keep riding.</h1>
+          <p>The ride app for motorcycles and scooters that remembers every place worth stopping for.</p>
+          <Join />
+          <p className="hero__fine">Hands-free with a Bluetooth headset and your phone’s assistant.</p>
+        </div>
         <RidingScene />
       </div></header><Road />
     <main id="main" className="panels wrap">
-      <Panel href="/on-the-road" more="See it on the road" size="panel--side" tone="yellow" title="Know what the road will do" scene={<WeatherScene />}>
-        <p>The next twelve hours, drawn as a road. Roadbird tells you what to pack and when to leave to arrive in daylight.</p></Panel>
-      <Panel href="/after-the-ride" more="See what's kept" size="panel--half" tone="sand" title="Every photo finds its ride" scene={<PhotosScene />}>
-        <p>Add your photos after the ride. Each one lands on the road where you took it.</p></Panel>
-      <Panel href="/together" more="See riding together" size="panel--half" tone="asphalt" bleed title="Ride as a group, look at the road" scene={<GroupScene />}>
-        <p>Everyone is on one map. One quiet line tells you who has dropped behind.</p></Panel>
+      <Chapter time="7:00 pm" line="Four thousand photos, none of them in order." title="The ride, kept whole" tone="sand" href="/after-the-ride" scene={<MemoryScene />} bleed>
+        <p>Spots, photos, songs and who came, each where it happened.</p>
+        <p className="fine">Songs: the Music app on iPhone, any music app on Android.</p>
+      </Chapter>
+
+      <Chapter size="panel--half" time="Next ride" title="Leave before the rain" tone="yellow" href="/on-the-road" scene={<WeatherScene />}>
+        <p>When to leave to beat the rain and the dark.</p>
+      </Chapter>
+      <Chapter size="panel--half" bleed time="Next ride" title="Take the road past your places" href="/on-the-road" scene={<RoutesScene />}>
+        <p>The road past your wishlist, if it’s not much longer.</p>
+      </Chapter>
+
+      <section className="gang asphalt" aria-labelledby="gang">
+        <div className="gang__head">
+          <p className="chapter__time">The gang</p>
+          <h2 id="gang">Go back, and bring everyone</h2>
+          <p>Plan it, ride it, keep it. Together.</p>
+        </div>
+        <div className="step">
+          <div className="step__text">
+            <p className="chapter__time">Saturday night</p>
+            <p className="chapter__line">“Who’s coming?”</p>
+            <h3>Host it. They join in one tap.</h3>
+            <p>Meeting point, time, pace. Friends only or public.</p>
+          </div>
+          <div className="step__scene"><JoinScene /></div>
+        </div>
+        <div className="step step--line">
+          <p className="chapter__time">Sunday, on the road</p>
+          <p>One map, one quiet line: <b>“Asha 1.4 km behind.”</b></p>
+        </div>
+        <div className="step step--flip">
+          <div className="step__text">
+            <p className="chapter__time">Sunday evening</p>
+            <p className="chapter__line">“Where was that coffee you stopped for?”</p>
+            <h3>Same road, everyone’s story</h3>
+            <p>Every rider’s spots and songs on one map. Tap a rider to see it their way.</p>
+            <Link className="more" href="/together">More about riding together</Link>
+          </div>
+          <div className="step__scene step__scene--map"><TrailScene /></div>
+        </div>
+      </section>
+
+      <Chapter flip bleed time="Always" line="I don’t want anyone to know where I live." title="Your home stays yours" href="/together" scene={<TrimScene />}>
+        <p>Shared rides hide their first and last 500 m, and your privacy zones.</p>
+      </Chapter>
+      <ul className="promises" aria-label="Also">
+        <li><b>No signal?</b> It keeps recording.</li>
+        <li><b>SOS:</b> hold for 2 s, call 112.</li>
+      </ul>
       <Arrive />
     </main><Footer /></>
 }

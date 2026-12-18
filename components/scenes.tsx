@@ -272,3 +272,30 @@ export const TrimScene = () => (
     <p className="line line--light"><span>What you see</span></p>
   </Scene>
 )
+
+// A group ride's map afterwards: every rider's spots on one road; a rider's chip shows the ride their way.
+const TRAIL = [['t1', 0.12, 'R', '#3B82F6'], ['t2', 0.3, 'A', '#D9480F'], ['t3', 0.45, 'K', '#2F9E44'], ['t4', 0.6, 'R', '#3B82F6'], ['t5', 0.76, 'A', '#D9480F'], ['t6', 0.9, 'K', '#2F9E44']] as const
+const WHO = ['Group', 'You', 'Asha', 'Kabir'] as const
+const trail: Draw = (p, el) => {
+  reveal(el, '.casing,.route', ease(part(p, 0, 0.14)))
+  const pick = p < 0.4 ? 0 : p < 0.55 ? 1 : p < 0.78 ? 2 : p < 0.9 ? 3 : 0
+  el.querySelectorAll('.trail__who span').forEach((n, i) => n.classList.toggle('on', i === pick))
+  TRAIL.forEach(([cls, share, letter], i) => {
+    along(el, '.map__main', `.${cls}`, share)
+    const mine = pick === 0 || letter === ['', 'R', 'A', 'K'][pick]
+    on(el, `.${cls}`, p > 0.14 + i * 0.03 && p < 0.98 && mine)
+  })
+  on(el, '.trail__tip', p > 0.6 && p < 0.77)
+}
+export const TrailScene = () => (
+  <Scene draw={trail} seconds={12} still={0.65} className="half tall trail" label="A group ride's map afterwards: every rider's marked spots on the same road. Picking Asha shows only her spots, and her line on one of them: filter coffee at the third hairpin.">
+    <Map>
+      <Route />
+      {TRAIL.map(([cls, , letter, fill]) => (
+        <g key={cls} className={cls}><g className="pin"><path d="M0 0-10-14A17 17 0 1 1 10-14Z" style={{ fill }} stroke="#fff" strokeWidth="3" /><text y="-22" textAnchor="middle" className="pin__letter">{letter}</text></g></g>
+      ))}
+    </Map>
+    <p className="trail__who">{WHO.map((n) => <span key={n}>{n}</span>)}</p>
+    <p className="drawer trail__tip"><b>“Filter coffee at the third hairpin.”</b><small>Asha · What’s good here</small></p>
+  </Scene>
+)
