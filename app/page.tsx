@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { Arrive, Feature, Footer, Icon, IconList, Join, Nav, Photo, Road } from '@/components/ui'
+import { Arrive, Footer, Icon, Join, Moment, Nav, Photo, Road } from '@/components/ui'
 import { communityRiders } from '@/lib/riders'
 import { GroupScene, JoinScene, PlanScene, RidingScene, TrailScene } from '@/components/scenes'
 
@@ -30,19 +29,14 @@ export default function Home() {
       </div></header><Road />
     <main id="main" className="panels wrap">
 
-      <Feature id="before" tone="yellow" time="Before · Saturday night" line="Who knows a good chai stop on the way?" title="Plan the stops together" href="/together"
-        photo={<Photo src="/img/plan-phone.webp" w={900} h={1350} alt="A rider in a helmet, stopped on his motorcycle at the edge of a field, checks his phone." place="Hebbal flyover" from="Meeting point · 5:30 am" />}
-        scene={<PlanScene />}>
-        <p>Riders who joined suggest stops and roads, and vote. The host picks what goes on the route.</p>
-      </Feature>
+      <Moment id="before" time="Saturday night" title="Plan the stops together" photo="/img/plan-phone.webp" focus="50% 12%" alt="A rider in a helmet, stopped on his motorcycle at the edge of a field, checks his phone." scene={<PlanScene />}>
+        <p>Riders suggest stops and vote. The host picks.</p>
+      </Moment>
 
       <section id="near" className="feature feature--feed" aria-labelledby="near-title">
         <div className="feature__text">
           <p className="chapter__time">Near you</p>
-          <p className="chapter__line">“Where do riders stop around here?”</p>
           <h2 id="near-title">Stops riders loved, right where you are</h2>
-          <p>Explore shows the places riders marked on rides they shared, nearest first, and who’s out riding now. Ride there, or host a ride to it.</p>
-          <Link className="more" href="/together">More about this</Link>
         </div>
         <div className="feed" role="list" aria-label="From rides riders shared">
           <div role="listitem"><Photo src="/img/stop-kmstone.webp" w={900} h={1200} alt="A smiling rider in riding gear sits on a km-stone beside an empty mountain highway." place="Km-stone on the Leh road" from="From Ashish’s ride" /></div>
@@ -51,32 +45,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="ride" className="gang asphalt" aria-labelledby="ride-title">
-        <figure className="step step--photo">
-          <img src="/img/ride-group.webp" width={1600} height={700} loading="lazy" alt="Five riders in helmets ride in a line along an open highway, one of them waving." />
-          <figcaption><p className="chapter__time">On the road · Sunday</p><h2 id="ride-title">Eyes up, together</h2></figcaption>
-        </figure>
-        <div className="pair">
-          <div className="pair__cell">
-            <h3>One map. One quiet line.</h3>
-            <p>Talk over your intercom. Roadbird keeps everyone on one map and tells you who has dropped back. Nothing to tap.</p>
-            <div className="pair__scene"><GroupScene /></div>
-          </div>
-          <div className="pair__cell">
-            <h3>Saw something? Say “Mark spot”.</h3>
-            <p>Keep riding; the place is kept. Name it over chai.</p>
-            <p className="fine">Hands-free with a Bluetooth headset and your phone’s assistant.</p>
-            <div className="pair__scene pair__scene--phone"><RidingScene /></div>
-          </div>
-        </div>
-      </section>
+      <Moment id="ride" flip time="Sunday, on the road" title="One map. Eyes up." photo="/img/ride-group.webp" alt="Five riders in helmets ride in a line along an open highway, one of them waving." scene={<GroupScene />}>
+        <p>One quiet line says who has dropped back.</p>
+      </Moment>
 
-      <Feature id="after" flip time="After · Sunday evening" line="Same road, and everyone remembers a different part of it." title="Everyone’s story, on one map" href="/together"
-        photo={<Photo src="/img/ride-spiti.webp" w={1400} h={936} alt="A motorcycle with its riders on a gravel road below snow-dusted mountains in Spiti." place="Spiti, day three" from="Spots from 4 riders" />}
-        scene={<TrailScene riders={riders} />}>
-        <p>Every rider’s spots and songs land on the road where they happened. Tap a rider to see the ride their way.</p>
-        <IconList label="Kept on the road where it happened" items={[['spot.png', 'Spots'], ['photo.svg', 'Photos'], ['song.svg', 'Songs'], ['friends.png', 'Who came']]} />
-      </Feature>
+      <Moment time="Saw something?" title="Say “Mark spot”. Keep riding." photo="/img/nandi.webp" alt="The road up Nandi Hills at sunrise." scene={<RidingScene />}>
+        <p>Name it later, over chai.</p>
+      </Moment>
+
+      <Moment id="after" flip time="Sunday evening" title="Everyone’s story, on one map" photo="/img/ride-spiti.webp" alt="A motorcycle with its riders on a gravel road below snow-dusted mountains in Spiti." scene={<TrailScene riders={riders} />}>
+        <p>Every rider’s spots, photos and songs, where they happened.</p>
+      </Moment>
 
       <ul className="promises" aria-label="Also">
         <li><Icon name="rain.svg" /><span><b>Rain on the way?</b> It tells you when to leave.</span></li>

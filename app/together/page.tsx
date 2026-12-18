@@ -1,14 +1,20 @@
 import type { Metadata } from 'next'
-import { Arrive, Footer, Next, Panel, Top } from '@/components/ui'
+import { Arrive, Footer, Moment, Next, Top } from '@/components/ui'
 import { GroupScene, JoinScene, TrimScene } from '@/components/scenes'
 
 export const metadata: Metadata = { title: 'Together', description: 'Host a ride, ride it as a group and keep it for everyone who came. Your home stays yours.', alternates: { canonical: '/together' } }
 export default function Page() {
   return <><Top here="/together" title="Good roads are better shared" text="Find a ride, ride it as a group, and keep your home to yourself." />
     <main id="main" className="panels wrap">
-      <Panel size="panel--side" tone="yellow" title="Host a ride, or join one" scene={<JoinScene />}><p>Set a meeting point, a time and a pace. Others join in one tap.</p><p>Explore also shows rides other riders made public, and any stop on them can go on your wishlist.</p></Panel>
-      <Panel size="panel--side" tone="asphalt" bleed title="Nobody gets left behind" scene={<GroupScene />}><p>Everyone in the group is on one map, with one line to say who has dropped back. Nothing to tap.</p></Panel>
-      <Panel size="panel--side" title="Where you live stays yours" bleed scene={<TrimScene />}><p>The first and last 500 m of every ride you share are removed unless you turn that off, and so is anything inside your privacy zones.</p><p>Friends only, or public: you choose for your page and for each ride.</p></Panel>
+      <Moment title="Host a ride, or join one" photo="/img/gang-hero.webp" alt="Three riders stand by their motorcycles on a tree-lined road, helmets in hand." scene={<JoinScene />}>
+        <p>A meeting point, a time, a pace. Others join in one tap.</p>
+      </Moment>
+      <Moment flip title="Nobody gets left behind" photo="/img/ride-group.webp" alt="Five riders in helmets ride in a line along an open highway, one of them waving." scene={<GroupScene />}>
+        <p>Everyone on one map. Nothing to tap.</p>
+      </Moment>
+      <Moment title="Where you live stays yours" photo="/img/stop-forest.webp" alt="Two motorcycles parked by a quiet road through the forest near Muthathi." scene={<TrimScene />}>
+        <p>Shared rides hide their first and last 500 m, and your privacy zones.</p>
+      </Moment>
       <Next href="/on-the-road" text="From the start" title="On the road" /><Arrive />
     </main><Footer /></>
 }

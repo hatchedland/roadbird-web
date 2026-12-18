@@ -1,13 +1,18 @@
 import type { Metadata } from 'next'
-import { Arrive, Footer, Next, Panel, Top } from '@/components/ui'
+import { Arrive, Footer, Moment, Next, Top } from '@/components/ui'
 import { MemoryScene, PhotosScene } from '@/components/scenes'
 
 export const metadata: Metadata = { title: 'After the ride', description: 'Every spot, photo and song from your ride, kept on the road where it happened.', alternates: { canonical: '/after-the-ride' } }
 export default function Page() {
   return <><Top here="/after-the-ride" title="The ride, kept whole" text="Photos, songs, places and people, all on the road where they happened." />
     <main id="main" className="panels wrap">
-      <Panel size="panel--side" tone="sand" title="Every photo finds its ride" scene={<PhotosScene />}><p>After a ride, add the photos you want to keep. The time each one was taken puts it at the right place on the road.</p></Panel>
-      <Panel size="panel--side" bleed title="Tap the road, get the memory" scene={<MemoryScene />}><p>Tap a stop for the photos you took there. Tap a note for the songs you played on that stretch.</p><p className="fine">Songs come from the Music app on iPhone, and from any music app on Android.</p></Panel>
+      <Moment title="Every photo finds its ride" photo="/img/stop-meadow.webp" focus="50% 35%" alt="A rider leans on his motorcycle in a meadow at the edge of a pine forest, helmet on the mirror." scene={<PhotosScene />}>
+        <p>Add photos after the ride. Each lands where it was taken.</p>
+      </Moment>
+      <Moment flip title="Tap the road, get the memory" photo="/img/ride-sunset.webp" alt="A rider waits on his motorcycle at a hilltop road at sunset." scene={<MemoryScene />}>
+        <p>The photos from a stop. The song from a stretch.</p>
+        <p className="fine">Songs from the Music app on iPhone, any music app on Android.</p>
+      </Moment>
       <Next href="/together" text="Next stop" title="Together" /><Arrive />
     </main><Footer /></>
 }
