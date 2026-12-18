@@ -147,7 +147,7 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
   .hero { grid-template-columns: 1fr; padding-bottom: 1.5rem; } .hero .scene-box { max-width: 340px; }
   .panel, .panel--half, .panel--wide, .panel--slim { grid-column: span 12; border-radius: 24px; }
   .panel--side { grid-template-columns: 1fr; } .panel--side .panel__text { padding-right: clamp(1.4rem, 2.8vw, 2.4rem); padding-bottom: 1.2rem; } .panel--side .panel__scene:not(.panel__scene--bleed) { padding-top: 0; }
-  .nav { gap: 0 1.1rem; } .nav .brand { flex-basis: 100%; } .motion { margin-left: 0; }
+  .nav { gap: 0 1.1rem; } .motion { margin-left: 0; }
 }
 
 /* Home page: one ride day, told in chapters */
@@ -383,4 +383,15 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
   .shot { grid-template-columns: 1fr; min-height: 0; padding-top: 55vw; border-radius: 24px; }
   .shot__scene, .shot--flip .shot__scene { justify-self: center; width: min(100%, 21rem); }
   .shot__text, .shot--flip .shot__text { order: 2; justify-self: stretch; max-width: none; }
+}
+
+/* The top bar stays on screen, with Join always one tap away (2026-12-19) */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--asphalt); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); color: var(--chalk); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.bar .nav { flex-wrap: nowrap; padding-top: .6rem; padding-bottom: .6rem; }
+.nav__links { display: flex; gap: 1.5rem; }
+.nav .community--small { gap: .5rem; padding: .5rem .95rem .5rem .75rem; border-radius: 12px; }
+.community--small svg { width: 20px; height: 20px; } .community--small strong { font-size: 1rem; }
+@media (max-width: 640px) {
+  .bar .nav { flex-wrap: wrap; gap: 0 1rem; } .nav .brand { flex-basis: auto; }
+  .nav__links { order: 3; flex-basis: 100%; gap: 1.1rem; overflow-x: auto; }
 }

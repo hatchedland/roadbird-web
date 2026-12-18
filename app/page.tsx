@@ -14,7 +14,7 @@ export const metadata: Metadata = { alternates: { canonical: '/' } }
 export default function Home() {
   const riders = communityRiders()
   return <>
-    <header className="top"><Nav />
+    <Nav /><header className="top">
       <div className="hero hero--gang wrap">
         <div>
           <p className="kicker">Saturday, 6 am · Nandi Hills · <span className="kicker__seats">1 seat left</span></p>
