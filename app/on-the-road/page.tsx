@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Arrive, Footer, Next, Panel, Top } from '@/components/ui'
 import { OfflineScene, RidingScene, RoutesScene, SosScene, WeatherScene } from '@/components/scenes'
 
-export const metadata: Metadata = { title: 'On the road', description: 'Weather drawn as a road, routes past the good stops, spots marked by voice, SOS and rides that record with no signal.' }
+export const metadata: Metadata = { title: 'On the road', description: 'Mark a spot by voice, leave before the rain and take the road past your places. Your eyes stay on the road.', alternates: { canonical: '/on-the-road' } }
 export default function Page() {
   return <><Top here="/on-the-road" title="Eyes on the road" text="Plan it before you leave, then forget the phone. The riding screen never asks for your attention." />
     <main id="main" className="panels wrap">

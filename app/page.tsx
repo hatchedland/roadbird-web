@@ -1,6 +1,9 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Arrive, Chapter, Footer, Icon, IconList, Join, Nav, Road } from '@/components/ui'
 import { JoinScene, MemoryScene, RidingScene, RoutesScene, TrailScene, TrimScene, WeatherScene } from '@/components/scenes'
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 /**
  * The home page's story (design/marketing/landing-story.md in the app repo): you passed it, you said it,

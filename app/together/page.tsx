@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Arrive, Footer, Next, Panel, Top } from '@/components/ui'
 import { GroupScene, JoinScene, NumbersScene, TrimScene } from '@/components/scenes'
 
-export const metadata: Metadata = { title: 'Together', description: 'Host a ride, ride as a group and choose who sees what.' }
+export const metadata: Metadata = { title: 'Together', description: 'Host a ride, ride it as a group and keep it for everyone who came. Your home stays yours.', alternates: { canonical: '/together' } }
 export default function Page() {
   return <><Top here="/together" title="Good roads are better shared" text="Find a ride, ride it as a group, and keep your home to yourself." />
     <main id="main" className="panels wrap">

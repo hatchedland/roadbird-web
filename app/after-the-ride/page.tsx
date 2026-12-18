@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Arrive, Footer, Next, Panel, Top } from '@/components/ui'
 import { MemoryScene, PhotosScene, WishScene } from '@/components/scenes'
 
-export const metadata: Metadata = { title: 'After the ride', description: 'Photos, songs and places, all kept on the road where they happened.' }
+export const metadata: Metadata = { title: 'After the ride', description: 'Every spot, photo and song from your ride, kept on the road where it happened.', alternates: { canonical: '/after-the-ride' } }
 export default function Page() {
   return <><Top here="/after-the-ride" title="The ride, kept whole" text="Photos, songs, places and people, all on the road where they happened." />
     <main id="main" className="panels wrap">

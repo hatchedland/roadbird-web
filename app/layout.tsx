@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
+const description = 'Say “Mark spot” as you ride and Roadbird keeps the place, with your photos, songs and who came. Ride it again with your gang. Join the riders on WhatsApp.'
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://roadbird.app'),
-  title: { default: 'Roadbird: ride, mark the places worth stopping for, find them again', template: '%s · Roadbird' },
-  description: 'A ride app for motorcycles and scooters, built around the places you stop. Join the community while we build it for iPhone and Android.',
+  title: { default: 'Roadbird: the riders’ app that remembers every place', template: '%s · Roadbird' },
+  description,
+  applicationName: 'Roadbird',
   icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
-  openGraph: { siteName: 'Roadbird', images: '/icon-512.png' },
+  openGraph: { type: 'website', siteName: 'Roadbird', locale: 'en_IN', title: 'Say “Mark spot”. Keep riding.', description, images: '/icon-512.png' },
+  twitter: { card: 'summary', title: 'Say “Mark spot”. Keep riding.', description, images: '/icon-512.png' },
 }
 export const viewport: Viewport = { themeColor: '#1B1A17' }
 
