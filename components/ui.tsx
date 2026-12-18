@@ -47,6 +47,29 @@ export function Chapter({ time, line, title, children, scene, tone = '', size = 
   )
 }
 
+/** A real photo of riders with a caption chip, like a post under a place. */
+export const Photo = ({ src, w, h, alt, place, from, className = '' }: { src: string; w: number; h: number; alt: string; place: string; from: string; className?: string }) => (
+  <figure className={`photo ${className}`}><img src={src} width={w} height={h} alt={alt} loading="lazy" />
+    <figcaption><Icon name="spot.png" /><span><b>{place}</b>{from}</span></figcaption></figure>
+)
+
+/** One part of a group ride on the home page: words on one side; a real photo and the app's own animation on the other. */
+export function Feature({ id, time, line, title, children, scene, photo, tone = '', flip, href }: {
+  id: string; time: string; line?: string; title: string; children: ReactNode; scene: ReactNode; photo?: ReactNode; tone?: string; flip?: boolean; href?: string
+}) {
+  return (
+    <section id={id} className={`feature${flip ? ' feature--flip' : ''}${photo ? ' feature--photo' : ''} ${tone}`} aria-labelledby={`${id}-title`}>
+      <div className="feature__text">
+        <p className="chapter__time">{time}</p>
+        {line && <p className="chapter__line">“{line}”</p>}
+        <h2 id={`${id}-title`}>{title}</h2>{children}
+        {href && <Link className="more" href={href}>More about this</Link>}
+      </div>
+      <div className="feature__media">{photo}<div className="feature__scene">{scene}</div></div>
+    </section>
+  )
+}
+
 /** One of the app's own icons (public/img/icons), tinted with the text colour. */
 export const Icon = ({ name }: { name: string }) => <i className="icon" aria-hidden="true" style={{ ['--icon' as string]: `url(/img/icons/${name})` }} />
 

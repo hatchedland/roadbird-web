@@ -159,12 +159,12 @@ const photos: Draw = (p, el) => {
   on(el, '.with', p > 0.5)
 }
 export const PhotosScene = () => (
-  <Scene draw={photos} seconds={10} still={0.85} className="card photos" label="A ride card: swiping through its photos while the route draws itself on a small glass tile. Bengaluru to Nandi Hills, 54.5 km, with Asha and Kabir.">
+  <Scene draw={photos} seconds={10} still={0.85} className="card photos" label="A ride card: swiping through its photos while the route draws itself on a small glass tile. Bengaluru to Nandi Hills, 54.5 km, with Rajan and Ashish.">
     <div className="window"><div className="reel"><i style={{ backgroundPosition: '50% 60%' }} /><i style={{ backgroundSize: '260%', backgroundPosition: '52% 78%' }} /><i style={{ backgroundSize: '300%', backgroundPosition: '22% 100%' }} /></div><span className="count">1/3</span></div>
     <div className="glass"><svg viewBox="0 0 360 440"><path className="casing" d={ROAD} pathLength={1} /><path className="route" d={ROAD} pathLength={1} /></svg></div>
     <div className="facts">
       <div className="stone-mini"><span>KM</span><b>54.5</b></div>
-      <div><p className="title">Nandi Hills sunrise</p><p>Bengaluru → Nandi Hills</p><small>1h 46m · 1 stop · 3 photos</small><p className="with"><i>A</i><i>K</i>With Asha and Kabir</p></div>
+      <div><p className="title">Nandi Hills sunrise</p><p>Bengaluru → Nandi Hills</p><small>1h 46m · 1 stop · 3 photos</small><p className="with"><i>R</i><i>A</i>With Rajan and Ashish</p></div>
     </div>
   </Scene>
 )
@@ -219,18 +219,18 @@ const group: Draw = (p, el) => {
   along(el, '.map__main', '.me', lead - 0.1)
   along(el, '.map__main', '.a', lead - 0.1 - gap)
   reveal(el, '.casing,.route', lead - 0.1)
-  say(el, '.line span', `3 riding · Asha ${(gap * 12).toFixed(1)} km behind`)
+  say(el, '.line span', `3 riding · Rajan ${(gap * 12).toFixed(1)} km behind`)
   q(el, '.scene__in').style.opacity = String(Math.min(part(p, 0, 0.03), 1 - part(p, 0.97, 1)))
 }
 export const GroupScene = () => (
-  <Scene draw={group} seconds={12} still={0.5} className="half" label="Three riders moving along the same road on one map, with a line saying Asha is 1.4 km behind.">
-    <Map dark><Route /><Dot className="a" letter="A" name="Asha" /><Dot className="k" letter="K" name="Kabir" /><Dot className="me" /></Map>
-    <p className="line"><span>3 riding · Asha 1.4 km behind</span></p>
+  <Scene draw={group} seconds={12} still={0.5} className="half" label="Three riders moving along the same road on one map, with a line saying Rajan is 1.4 km behind.">
+    <Map dark><Route /><Dot className="a" letter="R" name="Rajan" /><Dot className="k" letter="A" name="Ashish" /><Dot className="me" /></Map>
+    <p className="line"><span>3 riding · Rajan 1.4 km behind</span></p>
   </Scene>
 )
 
 // The group's numbers, then each rider's.
-const RIDERS = [['Group', 55, 40, 74, 462], ['You', 54.5, 40, 58, 468], ['Asha', 56.8, 44, 74, 480], ['Kabir', 53.6, 40, 68, 438]] as const
+const RIDERS = [['Group', 55, 40, 74, 462], ['You', 54.5, 40, 58, 468], ['Rajan', 56.8, 44, 74, 480], ['Ashish', 53.6, 40, 68, 438]] as const
 const numbers: Draw = (p, el) => {
   const at = p * 4, i = Math.floor(at) % 4, k = ease(part(at % 1, 0, 0.22)), from = RIDERS[(i + 3) % 4], to = RIDERS[i]
   el.querySelectorAll('.who > *').forEach((n, j) => n.classList.toggle('on', j === i))
@@ -240,32 +240,90 @@ const numbers: Draw = (p, el) => {
 }
 export const NumbersScene = () => (
   <Scene draw={numbers} seconds={10} still={0.2} className="card numbers" label="A ride's numbers for the whole group, then for each rider in turn: distance, average speed, top speed and climb.">
-    <div className="who"><span className="who__group"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.3 0-7 1.2-7 3.500V19h14v-2.500C15 14.200 10.300 13 8 13Zm8 0h-1c1.200.8 2 2 2 3.500V19h6v-2.500c0-2.300-4.700-3.500-7-3.500Z" /></svg><strong>3</strong><em>Group</em></span>{['You', 'Asha', 'Kabir'].map((n) => <span key={n}><b>{n === 'You' ? 'R' : n[0]}</b><em>{n}</em></span>)}</div>
+    <div className="who"><span className="who__group"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.3 0-7 1.2-7 3.500V19h14v-2.500C15 14.200 10.300 13 8 13Zm8 0h-1c1.200.8 2 2 2 3.500V19h6v-2.500c0-2.300-4.700-3.500-7-3.500Z" /></svg><strong>3</strong><em>Group</em></span>{['You', 'Rajan', 'Ashish'].map((n) => <span key={n}><b>{n === 'You' ? 'Y' : n[0]}</b><em>{n}</em></span>)}</div>
     <dl><div><dt>Distance</dt><dd className="n1" /></div><div><dt>Avg moving</dt><dd className="n2" /></div><div><dt>Top speed</dt><dd className="n3" /></div><div><dt>Climb</dt><dd className="n4" /></div></dl>
   </Scene>
 )
 
-// Joining a hosted ride.
+// Joining a hosted ride: two seats left, you take one.
 const join: Draw = (p, el) => {
   const going = p > 0.42 && p < 0.97
   on(el, '.cta', p > 0.34 && p < 0.4)
   on(el, '.cta', going, 'done')
   say(el, '.cta', going ? 'You’re going' : 'Join ride')
-  say(el, '.going', `${going ? 6 : 5} of 8 going`)
+  say(el, '.going', going ? '7 of 8 going · 1 seat left' : '6 of 8 going · 2 seats left')
   on(el, '.new', going)
+  on(el, '.seats .you', going)
 }
-const JOINED: Face[] = ['Asha', 'Kabir', 'Meera', 'Dev', 'Sana'].map((name) => ({ name }))
+const JOINED: Face[] = ['Rajan', 'Ashish', 'Meera', 'Dev', 'Sana', 'Vikram'].map((name) => ({ name }))
 export const JoinScene = ({ riders = [] }: { riders?: Face[] }) => {
-  const faces = [...riders, ...JOINED].slice(0, 5)
+  const faces = [...riders, ...JOINED].slice(0, 6)
   return (
-  <Scene draw={join} seconds={7} still={0.7} className="card join" label={`A hosted ride to Nandi Hills. Tapping Join ride changes it to You're going, and you appear among the riders.`}>
+  <Scene draw={join} seconds={7} still={0.7} className="card join" label={`A hosted ride to Nandi Hills with 2 of 8 seats left. Tapping Join ride changes it to You're going, and 1 seat is left.`}>
     <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Nandi Hills sunrise</p><small>Hosted by {faces[0].name} · 6:00 AM</small></div></div>
     <span className="cta">Join ride</span>
-    <p>Meet at Hebbal flyover</p><p>Steady · about 54 km</p>
-    <p className="going">5 of 8 going</p><div className="faces">{faces.map((f) => <b key={f.name}><FaceIn face={f} /></b>)}<b className="new">R</b></div>
+    <p>Meet at Hebbal flyover · Steady</p>
+    <p className="going">6 of 8 going · 2 seats left</p>
+    <p className="seats">{Array.from({ length: 8 }, (_, i) => <i key={i} className={i < 6 ? 'taken' : i === 6 ? 'you' : ''} />)}</p>
+    <div className="faces">{faces.map((f) => <b key={f.name}><FaceIn face={f} /></b>)}<b className="new">Y</b></div>
   </Scene>
   )
 }
+
+// The night before: riders who joined suggest stops and vote; the host puts one on the route.
+const plan: Draw = (p, el) => {
+  const voted = p > 0.24 && p < 0.97
+  on(el, '.idea1 .vote', voted)
+  say(el, '.idea1 .votes', voted ? '3 votes' : '2 votes')
+  on(el, '.idea1 .vote', p > 0.18 && p < 0.25, 'press')
+  on(el, '.idea1 .add', p > 0.36 && p < 0.58)
+  on(el, '.idea1 .add', p > 0.5 && p < 0.57, 'press')
+  const added = p > 0.57 && p < 0.97
+  on(el, '.idea1', added, 'gone')
+  on(el, '.plan__added', added)
+  q(el, '.scene__in').style.opacity = String(Math.min(1, part(p, 0, 0.03), 1 - part(p, 0.97, 1)))
+}
+const Up = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
+export const PlanScene = () => (
+  <Scene draw={plan} seconds={9} still={0.75} className="card plan" label="A hosted ride's plan the night before. Riders suggest stops and vote: Chai at Devanahalli gets a third vote, and the host adds it to the route between the meeting point and Nandi Hills.">
+    <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Nandi Hills sunrise</p><small>7 riders going · you suggest, Rajan picks</small></div></div>
+    <p className="plan__h">On the way</p>
+    <ol className="plan__way">
+      <li>Hebbal flyover<small>Meet · 5:30 AM</small></li>
+      <li className="plan__added">Chai at Devanahalli<small>Ashish’s idea · 3 votes</small></li>
+      <li>Nandi Hills<small>Sunrise 6:34 AM</small></li>
+    </ol>
+    <p className="plan__h">Suggestions</p>
+    <ul className="plan__ideas">
+      <li className="idea1"><div><b>Chai at Devanahalli</b><small>From Ashish · <span className="votes">2 votes</span></small></div><span className="add">Add to plan</span><span className="vote"><Up /></span></li>
+      <li><div><b>Ghat road via Chikkaballapur</b><small>From Meera · 1 vote</small></div><span className="vote"><Up /></span></li>
+    </ul>
+  </Scene>
+)
+
+// Explore near you: other riders' stops, smaller than yours, and who's out riding now. Tap one: ride there, or host a ride.
+const STOPS = [['n1', 96, 150], ['n2', 262, 118], ['n3', 236, 300], ['n4', 92, 352], ['n5', 300, 214]] as const
+const nearby: Draw = (p, el) => {
+  STOPS.forEach(([cls], i) => on(el, `.${cls}`, p > 0.06 + i * 0.04 && p < 0.97))
+  q(el, '.finger').setAttribute('transform', 'translate(236 286)')
+  on(el, '.finger', p > 0.34 && p < 0.42)
+  on(el, '.n3', p > 0.4 && p < 0.93, 'picked')
+  on(el, '.drawer', p > 0.41 && p < 0.93)
+  say(el, '.live span', p < 0.5 ? 'Live now · Ashish, riding near Hosur' : 'Live now · Meera, riding near Kolar')
+  q(el, '.scene__in').style.opacity = String(Math.min(1, part(p, 0, 0.03), 1 - part(p, 0.97, 1)))
+}
+export const NearbyScene = () => (
+  <Scene draw={nearby} seconds={10} still={0.6} className="half tall nearby" label="A map around you with the stops other riders marked. Live now says Ashish is riding near Hosur. Tapping a stop opens it: Sunrise point, 4.2 km away, from Rajan's ride, with Ride solo and Host a ride.">
+    <Map>
+      {STOPS.map(([cls, x, y]) => <Pin key={cls} className={`${cls} other`} x={x} y={y} fill="#6B3FA0"><circle cy="-24" r="4.5" fill="#fff" /></Pin>)}
+      <g transform="translate(176 236)"><Dot className="me" /></g>
+      <g className="finger"><circle r="22" /></g>
+    </Map>
+    <p className="line line--light live"><i className="live__dot" /><span>Live now · Ashish, riding near Hosur</span></p>
+    <div className="drawer"><p className="title">Sunrise point</p><small>4.2 km away · From Rajan’s ride, Sunday</small>
+      <p className="drawer__keys"><b>Ride solo</b><b>Host a ride</b></p></div>
+  </Scene>
+)
 
 // What others see: the first and last 500 m are gone.
 const trim: Draw = (p, el) => {
@@ -285,7 +343,7 @@ export const TrimScene = () => (
 // Whose spot each pin is: 0 is you, 1 and 2 the two riders with you.
 const TRAIL = [['t1', 0.12, 0], ['t2', 0.3, 1], ['t3', 0.45, 2], ['t4', 0.6, 0], ['t5', 0.76, 1], ['t6', 0.9, 2]] as const
 const COLOURS = ['#3B82F6', '#D9480F', '#2F9E44']
-const WITH: Face[] = [{ name: 'Asha' }, { name: 'Kabir' }]
+const WITH: Face[] = [{ name: 'Rajan' }, { name: 'Ashish' }]
 const trail: Draw = (p, el) => {
   reveal(el, '.casing,.route', ease(part(p, 0, 0.14)))
   const pick = p < 0.4 ? 0 : p < 0.55 ? 1 : p < 0.78 ? 2 : p < 0.9 ? 3 : 0
@@ -299,7 +357,7 @@ const trail: Draw = (p, el) => {
 }
 export const TrailScene = ({ riders = [] }: { riders?: Face[] }) => {
   const [first, second] = [...riders, ...WITH]
-  const letters = ['R', first.name[0], second.name[0]]
+  const letters = ['Y', first.name[0], second.name[0]]
   return (
   <Scene draw={trail} seconds={12} still={0.65} className="half tall trail" label={`A group ride's map afterwards: every rider's marked spots on the same road. Picking ${first.name} shows only their spots, and their line on one of them: filter coffee at the third hairpin.`}>
     <Map>

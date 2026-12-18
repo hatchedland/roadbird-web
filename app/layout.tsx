@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
-const description = 'Say “Mark spot” as you ride and Roadbird keeps the place, with your photos, songs and who came. Ride it again with your gang. Join the riders on WhatsApp.'
+const description = 'Group rides, small on purpose. Plan the stops with your gang, find the places riders loved near you, ride on one map and keep everyone’s story. Join the riders on WhatsApp.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://roadbird.app'),
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description,
   applicationName: 'Roadbird',
   icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
-  openGraph: { type: 'website', siteName: 'Roadbird', locale: 'en_IN', title: 'Say “Mark spot”. Keep riding.', description, images: { url: '/og.jpg', width: 1200, height: 630, alt: 'A rider stopped at a viewpoint above Munnar' } },
-  twitter: { card: 'summary_large_image', title: 'Say “Mark spot”. Keep riding.', description, images: { url: '/og.jpg', width: 1200, height: 630, alt: 'A rider stopped at a viewpoint above Munnar' } },
+  openGraph: { type: 'website', siteName: 'Roadbird', locale: 'en_IN', title: 'Ride together. Remember it together.', description, images: { url: '/og.jpg', width: 1200, height: 630, alt: 'A rider stopped at a viewpoint above Munnar' } },
+  twitter: { card: 'summary_large_image', title: 'Ride together. Remember it together.', description, images: { url: '/og.jpg', width: 1200, height: 630, alt: 'A rider stopped at a viewpoint above Munnar' } },
 }
 export const viewport: Viewport = { themeColor: '#1B1A17' }
 
