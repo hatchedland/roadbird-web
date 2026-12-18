@@ -202,3 +202,4 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
 .asphalt .kept li { background: rgba(246, 243, 234, .1); }
 .promises li { display: flex; align-items: center; gap: .9rem; }
 .promises .icon { width: 28px; height: 28px; }
+.panel .fine { font-size: .95rem; opacity: .72; }

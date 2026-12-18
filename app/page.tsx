@@ -11,7 +11,7 @@ export default function Home() {
     <header className="top"><Nav />
       <div className="hero wrap">
         <div>
-          <p className="kicker">You passed it at 70 km/h.</p>
+          <p className="kicker">That waterfall in the mist, gone in a second.</p>
           <h1>Say “Mark spot”. Keep riding.</h1>
           <p>The riders’ app that remembers every place worth stopping for.</p>
           <Join />
@@ -20,9 +20,8 @@ export default function Home() {
         <RidingScene />
       </div></header><Road />
     <main id="main" className="panels wrap">
-      <Chapter time="7:00 pm" line="Four thousand photos, none of them in order." title="The ride, kept whole" tone="sand" href="/after-the-ride" scene={<MemoryScene />} bleed>
+      <Chapter time="7:00 pm" line="That song was playing when the valley opened up." title="The ride, kept whole" tone="sand" href="/after-the-ride" scene={<MemoryScene />} bleed>
         <IconList label="Kept on the road where it happened" items={[['spot.png', 'Spots'], ['photo.svg', 'Photos'], ['song.svg', 'Songs'], ['friends.png', 'Who came']]} />
-        <p className="fine">Songs: the Music app on iPhone, any music app on Android.</p>
       </Chapter>
 
       <Chapter size="panel--half" time="Next ride" title="Leave before the rain" tone="yellow" href="/on-the-road" scene={<WeatherScene />}>
@@ -41,7 +40,7 @@ export default function Home() {
         <div className="step">
           <div className="step__text">
             <p className="chapter__time">Saturday night</p>
-            <p className="chapter__line">“Who’s coming?”</p>
+            <p className="chapter__line">“Sunrise at Nandi Hills. Who’s in?”</p>
             <h3>Host it. They join in one tap.</h3>
             <IconList label="What a hosted ride says" items={[['spot.png', 'Meeting point'], ['time.svg', 'Time'], ['pace.svg', 'Pace'], ['friends.png', 'Friends or public']]} />
           </div>
@@ -54,7 +53,7 @@ export default function Home() {
         <div className="step step--flip">
           <div className="step__text">
             <p className="chapter__time">Sunday evening</p>
-            <p className="chapter__line">“Where was that coffee you stopped for?”</p>
+            <p className="chapter__line">“Same road, and everyone remembers a different part of it.”</p>
             <h3>Same road, everyone’s story</h3>
             <p>Every rider’s spots and songs on one map. Tap a rider to see it their way.</p>
             <Link className="more" href="/together">More about riding together</Link>
@@ -63,7 +62,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Chapter flip bleed time="Always" line="I don’t want anyone to know where I live." title="Your home stays yours" href="/together" scene={<TrimScene />}>
+      <Chapter flip bleed time="Always" line="Share the road you loved, not the gate you left from." title="Your home stays yours" href="/together" scene={<TrimScene />}>
         <p>Shared rides hide their first and last 500 m, and your privacy zones.</p>
       </Chapter>
       <ul className="promises" aria-label="Also">
