@@ -9,7 +9,7 @@ export default function Page() {
       <Moment title="Every photo finds its ride" photo="/img/stop-meadow.webp" focus="50% 35%" alt="A rider leans on his motorcycle in a meadow at the edge of a pine forest, helmet on the mirror." scene={<PhotosScene />}>
         <p>Add photos after the ride. Each lands where it was taken.</p>
       </Moment>
-      <Moment flip title="Tap the road, get the memory" photo="/img/ride-beach-dusk.webp" alt="Three motorcycles parked on a wet beach at dusk, a rider standing by them, palm trees behind." scene={<MemoryScene />}>
+      <Moment flip title="Tap the road, get the memory" photo="/img/ride-beach-dusk-hd.webp" alt="Three motorcycles parked on a wet beach at dusk, a rider standing by them, palm trees behind." scene={<MemoryScene />}>
         <p>The photos from a stop. The song from a stretch.</p>
         <p className="fine">Songs from the Music app on iPhone, any music app on Android.</p>
       </Moment>

@@ -29,7 +29,7 @@ export default function Home() {
       </div></header><Road />
     <main id="main" className="panels wrap">
 
-      <Moment id="before" time="Saturday night" title="Plan the stops together" photo="/img/plan-kerala.webp" focus="50% 42%" alt="A rider on a green sports bike checks his phone on a quiet lane lined with coconut palms." scene={<PlanScene />}>
+      <Moment id="before" time="Saturday night" title="Plan the stops together" photo="/img/plan-kerala-hd.webp" focus="50% 42%" alt="A rider on a green sports bike checks his phone on a quiet lane lined with coconut palms." scene={<PlanScene />}>
         <p>Riders suggest stops and vote. The host picks.</p>
       </Moment>
 
