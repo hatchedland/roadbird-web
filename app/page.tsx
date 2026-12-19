@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { Arrive, Footer, Icon, Join, Moment, Nav, Photo, Road } from '@/components/ui'
 import { communityRiders } from '@/lib/riders'
-import { GroupScene, PlanScene, RidingScene, TrailScene } from '@/components/scenes'
+import { GroupScene, JoinScene, PlanScene, RidingScene, TrailScene } from '@/components/scenes'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 /**
  * The home page's story (design/marketing/landing-story.md in the app repo, group-first since 2026-12-19):
- * a ride with your gang, small on purpose. Plan the stops before, find the places riders loved near you,
+ * a ride with your gang, small on purpose, or a ride near you with riders you haven't met yet. Plan the stops before, find the places riders loved near you,
  * ride on one map with your eyes up, and keep everyone's story on one map after. Then: join us.
  * Every section pairs a real photo of riders with the app's own animation; icons only for lists.
  */
@@ -19,7 +19,7 @@ export default function Home() {
         <div>
           <p className="kicker">Saturday, 6 am · Kannur</p>
           <h1>Ride together. Remember it together.</h1>
-          <p>Plan the stops with your gang, ride on one map, and come home with everyone’s spots on the same road.</p>
+          <p>Bring your gang, or find riders near you. Plan the stops, ride on one map, and come home with everyone’s spots on the same road.</p>
           <Join />
         </div>
         <div className="hero__media">
@@ -27,6 +27,11 @@ export default function Home() {
         </div>
       </div></header><Road />
     <main id="main" className="panels wrap">
+
+      <Moment id="find" flip time="No gang yet?" title="Find a ride near you. Join in one tap." photo="/img/gang-hero.webp" alt="Three riders stand by their motorcycles on a tree-lined road, helmets in hand." scene={<JoinScene riders={riders} />}>
+        <p>Riders post open rides: where they meet, when, and how fast. Tap Join and you’re in the group.</p>
+        <p>See who’s out riding near you right now, and find riders who like the roads you do.</p>
+      </Moment>
 
       <Moment id="before" time="Saturday night" title="Plan the stops together" photo="/img/plan-kerala-hd.webp" focus="50% 42%" alt="A rider on a green sports bike checks his phone on a quiet lane lined with coconut palms." scene={<PlanScene />}>
         <p>Riders suggest stops and vote. The host picks.</p>
