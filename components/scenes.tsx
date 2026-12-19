@@ -262,7 +262,7 @@ export const JoinScene = ({ riders = [] }: { riders?: Face[] }) => {
   <Scene draw={join} seconds={7} still={0.7} className="card join" label={`A hosted ride to Kannur with 2 of 8 seats left. Tapping Join ride changes it to You're going, and 1 seat is left.`}>
     <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Ride to Kannur</p><small>Hosted by {faces[0].name} · 6:00 AM</small></div></div>
     <span className="cta">Join ride</span>
-    <p>Meet at Hebbal flyover · Steady</p>
+    <p>Meet at Kengeri, Mysuru Road · Steady</p>
     <p className="going">6 of 8 going · 2 seats left</p>
     <p className="seats">{Array.from({ length: 8 }, (_, i) => <i key={i} className={i < 6 ? 'taken' : i === 6 ? 'you' : ''} />)}</p>
     <div className="faces">{faces.map((f) => <b key={f.name}><FaceIn face={f} /></b>)}<b className="new">Y</b></div>
@@ -285,18 +285,18 @@ const plan: Draw = (p, el) => {
 }
 const Up = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
 export const PlanScene = () => (
-  <Scene draw={plan} seconds={9} still={0.75} className="card plan" label="A hosted ride's plan the night before. Riders suggest stops and vote: Chai at Devanahalli gets a third vote, and the host adds it to the route between the meeting point and Nandi Hills.">
-    <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Nandi Hills sunrise</p><small>7 riders going · you suggest, Rajan picks</small></div></div>
+  <Scene draw={plan} seconds={9} still={0.75} className="card plan" label="A hosted ride's plan the night before. Riders suggest stops and vote: Breakfast at Maddur gets a third vote, and the host adds it to the route between the meeting point and Kannur.">
+    <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Ride to Kannur</p><small>7 riders going · you suggest, Rajan picks</small></div></div>
     <p className="plan__h">On the way</p>
     <ol className="plan__way">
-      <li>Hebbal flyover<small>Meet · 5:30 AM</small></li>
-      <li className="plan__added">Chai at Devanahalli<small>Ashish’s idea · 3 votes</small></li>
-      <li>Nandi Hills<small>Sunrise 6:34 AM</small></li>
+      <li>Kengeri, Mysuru Road<small>Meet · 5:30 AM</small></li>
+      <li className="plan__added">Breakfast at Maddur<small>Ashish’s idea · 3 votes</small></li>
+      <li>Payyambalam Beach, Kannur<small>Arrive 3:40 PM</small></li>
     </ol>
     <p className="plan__h">Suggestions</p>
     <ul className="plan__ideas">
-      <li className="idea1"><div><b>Chai at Devanahalli</b><small>From Ashish · <span className="votes">2 votes</span></small></div><span className="add">Add to plan</span><span className="vote"><Up /></span></li>
-      <li><div><b>Ghat road via Chikkaballapur</b><small>From Meera · 1 vote</small></div><span className="vote"><Up /></span></li>
+      <li className="idea1"><div><b>Breakfast at Maddur</b><small>From Ashish · <span className="votes">2 votes</span></small></div><span className="add">Add to plan</span><span className="vote"><Up /></span></li>
+      <li><div><b>Ghat road via Coorg</b><small>From Meera · 1 vote</small></div><span className="vote"><Up /></span></li>
     </ul>
   </Scene>
 )
