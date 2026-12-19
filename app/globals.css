@@ -228,6 +228,7 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
 
 /* Group-first home page (2026-12-19): real riders and the app side by side */
 .hero--gang { grid-template-columns: 1fr 1fr; padding-bottom: 3rem; }
+.hero .soon { margin-top: .8rem; font-size: .95rem; opacity: .75; }
 /* Headline in three lines at most: "Ride together." on one, sized to the column; the rest takes two */
 .hero--gang > div:first-child { container-type: inline-size; }
 .hero--gang h1 { font-size: clamp(2rem, 10cqi, 4.6rem); }

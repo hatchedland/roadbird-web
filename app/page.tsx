@@ -17,10 +17,11 @@ export default function Home() {
     <Nav /><header className="top">
       <div className="hero hero--gang wrap">
         <div>
-          <p className="kicker">Saturday, 6 am · Kannur</p>
+          <p className="kicker">Coming soon · iPhone and Android</p>
           <h1><span>Ride together.</span> <span>Remember it together.</span></h1>
           <p>Bring your gang, or find riders near you. Plan the stops, ride on one map, and come home with everyone’s spots on the same road.</p>
           <Join />
+          <p className="soon">Not on the stores yet. Join and you’ll hear the day it’s out.</p>
         </div>
         <div className="hero__media">
           <img className="hero__photo" src="/img/kannur-beach.webp" width={1280} height={960} fetchPriority="high" alt="Two riders on their motorcycles face each other on a wet beach, the sea behind them." />

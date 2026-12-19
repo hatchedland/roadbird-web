@@ -96,7 +96,7 @@ export const Join = ({ small }: { small?: boolean }) => (
 /** The end of every page. With community riders, their faces show who's already in. */
 export const Arrive = ({ riders = [] }: { riders?: { name: string; photo: string }[] }) => (
   <section className="arrive"><img src="/img/ride-night.webp" width={780} height={780} loading="lazy" alt="A rider in his helmet stands beside his white adventure motorcycle under a streetlight at night." />
-    <div><h2>Ride along with us</h2><p>Not out yet. Join riders on WhatsApp and tell us what you’d want.</p>
+    <div><h2>Ride along with us</h2><p>Coming soon to iPhone and Android. Join riders on WhatsApp, hear the day it’s out, and tell us what you’d want.</p>
       {riders.length > 0 && <p className="crew"><span>{riders.slice(0, 6).map((r) => <img key={r.name} src={r.photo} alt="" />)}</span>{riders.length > 2 ? `${riders[0].name}, ${riders[1].name} and others` : riders.map((r) => r.name).join(' and ')} already ride with us</p>}
     </div><Join /></section>
 )

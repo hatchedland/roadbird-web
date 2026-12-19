@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
-const description = 'Find group rides near you or bring your gang. Plan the stops, ride on one map, keep every memory. Join us on WhatsApp.'
+const description = 'Coming soon to iPhone and Android. Find group rides near you or bring your gang, ride on one map, keep every memory. Join us on WhatsApp.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://roadbird.app'),
