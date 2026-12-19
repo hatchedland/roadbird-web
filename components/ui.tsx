@@ -108,12 +108,12 @@ export const Footer = () => (
 )
 
 /** A moment of the ride: a real photo, the app's own animation on glass over it, and the words on glass. */
-export function Moment({ id, time, title, children, scene, photo, alt, flip, top, portrait, focus }: {
-  id?: string; time?: string; title: string; children?: ReactNode; scene: ReactNode; photo: string; alt: string; flip?: boolean; top?: boolean; portrait?: boolean; focus?: string
+export function Moment({ id, time, title, children, scene, photo, alt, flip, top, portrait, stacked, focus }: {
+  id?: string; time?: string; title: string; children?: ReactNode; scene: ReactNode; photo: string; alt: string; flip?: boolean; top?: boolean; portrait?: boolean; stacked?: boolean; focus?: string
 }) {
   return (
-    <section id={id} className={`shot${flip ? ' shot--flip' : ''}${top ? ' shot--top' : ''}${portrait ? ' shot--portrait' : ''}`} aria-label={title}>
-      {portrait && <img className="shot__blur" src={photo} alt="" aria-hidden="true" loading="lazy" />}
+    <section id={id} className={`shot${flip ? ' shot--flip' : ''}${top ? ' shot--top' : ''}${portrait ? ' shot--portrait' : ''}${stacked ? ' shot--stacked' : ''}`} aria-label={title}>
+      {(portrait || stacked) && <img className="shot__blur" src={photo} alt="" aria-hidden="true" loading="lazy" />}
       <img className="shot__photo" src={photo} alt={alt} loading="lazy" style={focus ? { objectPosition: focus } : undefined} />
       <div className="shot__text glass-card">
         {time && <p className="chapter__time">{time}</p>}

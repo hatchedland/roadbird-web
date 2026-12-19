@@ -53,7 +53,7 @@ export default function Home() {
         <p>Name it later, over chai.</p>
       </Moment>
 
-      <Moment id="after" flip time="Sunday evening" title="Everyone’s story, on one map" photo="/img/ride-spiti.webp" alt="A motorcycle with its riders on a gravel road below snow-dusted mountains in Spiti." scene={<TrailScene riders={riders} />}>
+      <Moment id="after" stacked time="Sunday evening" title="Everyone’s story, on one map" photo="/img/gang-five.webp" alt="Five riders in helmets sit on their adventure motorcycles side by side on a road lined with palm trees." scene={<TrailScene riders={riders} />}>
         <p>Every rider’s spots, photos and songs, where they happened.</p>
       </Moment>
 

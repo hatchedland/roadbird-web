@@ -385,6 +385,12 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
 .shot--portrait .shot__text { grid-column: 2; justify-self: stretch; align-self: start; max-width: none; }
 .shot--portrait .shot__scene { grid-column: 2; grid-row: 2; justify-self: stretch; align-self: stretch; width: auto; display: flex; flex-direction: column; }
 .shot--portrait .shot__scene > *, .shot--portrait .shot__scene .scene-box, .shot--portrait .riding { flex: 1; height: 100%; }
+.shot--stacked { min-height: 0; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); grid-template-rows: auto auto; align-items: start; column-gap: clamp(1rem, 2.4vw, 1.75rem); }
+.shot--stacked::after { display: none; }
+.shot--stacked .shot__photo { position: static; z-index: auto; grid-column: 1; grid-row: 1; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; }
+.shot--stacked .shot__text { grid-column: 1; grid-row: 2; justify-self: stretch; max-width: none; }
+.shot--stacked .shot__scene { grid-column: 2; grid-row: 1 / span 2; justify-self: stretch; align-self: stretch; width: auto; display: flex; flex-direction: column; }
+.shot--stacked .shot__scene > *, .shot--stacked .shot__scene .scene-box { flex: 1; height: 100%; }
 .hero__card { -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }
 @media (max-width: 820px) {
   .shot { grid-template-columns: 1fr; min-height: 0; padding-top: 55vw; border-radius: 24px; }
@@ -400,6 +406,12 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
   .shot--portrait .shot__scene { justify-self: center; width: min(100%, 21rem); }
   .shot--portrait .shot__scene > *, .shot--portrait .shot__scene .scene-box, .shot--portrait .riding { flex: none; height: auto; }
   .shot--portrait .riding { height: 43em; }
+  .shot--stacked { padding-top: clamp(1rem, 2.4vw, 1.75rem); }
+  .shot--stacked { grid-template-rows: none; }
+  .shot--stacked .shot__photo, .shot--stacked .shot__text, .shot--stacked .shot__scene { grid-column: auto; grid-row: auto; }
+  .shot--stacked .shot__photo { order: -1; border-radius: 18px; }
+  .shot--stacked .shot__scene { justify-self: center; width: min(100%, 21rem); }
+  .shot--stacked .shot__scene > *, .shot--stacked .shot__scene .scene-box { flex: none; height: auto; }
 }
 
 /* The top bar stays on screen, with Join always one tap away (2026-12-19) */
