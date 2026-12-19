@@ -159,12 +159,12 @@ const photos: Draw = (p, el) => {
   on(el, '.with', p > 0.5)
 }
 export const PhotosScene = () => (
-  <Scene draw={photos} seconds={10} still={0.85} className="card photos" label="A ride card: swiping through its photos while the route draws itself on a small glass tile. Bengaluru to Coorg, 248 km, with Rajan and Ashish.">
+  <Scene draw={photos} seconds={10} still={0.85} className="card photos" label="A ride card, Coorg via the river: swiping through photos taken along the way while the route draws itself on a small glass tile. Bengaluru to Coorg, 248 km, with Rajan and Ashish.">
     <div className="window"><div className="reel"><i style={{ backgroundPosition: '50% 70%' }} /><i style={{ backgroundSize: '240%', backgroundPosition: '72% 74%' }} /><i style={{ backgroundSize: '240%', backgroundPosition: '30% 98%' }} /></div><span className="count">1/3</span></div>
     <div className="glass"><svg viewBox="0 0 360 440"><path className="casing" d={ROAD} pathLength={1} /><path className="route" d={ROAD} pathLength={1} /></svg></div>
     <div className="facts">
       <div className="stone-mini"><span>KM</span><b>248</b></div>
-      <div><p className="title">Ride to Coorg</p><p>Bengaluru → Coorg</p><small>5h 50m · 2 stops · 3 photos</small><p className="with"><i>R</i><i>A</i>With Rajan and Ashish</p></div>
+      <div><p className="title">Coorg, via the river</p><p>Bengaluru → Coorg</p><small>5h 50m · 2 stops · 3 photos</small><p className="with"><i>R</i><i>A</i>With Rajan and Ashish</p></div>
     </div>
   </Scene>
 )
