@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'After the ride', description: 'Every
 export default function Page() {
   return <><Top here="/after-the-ride" title="The ride, kept whole" text="Photos, songs, places and people, all on the road where they happened." />
     <main id="main" className="panels wrap">
-      <Moment title="Every photo finds its ride" photo="/img/stop-river.webp" alt="Two friends cast a fishing net across a shallow river in the forest, one standing on a rock." scene={<PhotosScene />}>
+      <Moment top title="Every photo finds its ride" photo="/img/stop-river.webp" alt="Two friends cast a fishing net across a shallow river in the forest of Coorg, one standing on a rock." scene={<PhotosScene />}>
         <p>Add photos after the ride. Each lands where it was taken.</p>
       </Moment>
       <Moment flip title="Tap the road, get the memory" photo="/img/ride-beach-dusk-hd.webp" alt="Three motorcycles parked on a wet beach at dusk, a rider standing by them, palm trees behind." scene={<MemoryScene />}>

@@ -155,16 +155,16 @@ const photos: Draw = (p, el) => {
   q(el, '.reel').style.transform = `translateX(${(-100 / 3) * x}%)`
   say(el, '.count', `${Math.round(x) + 1}/3`)
   reveal(el, '.glass path', p > 0.96 ? 1 : ease(part(p, 0.04, 0.5)))
-  say(el, '.stone-mini b', (54.5 * ease(part(p, 0.04, 0.5))).toFixed(1))
+  say(el, '.stone-mini b', Math.round(248 * ease(part(p, 0.04, 0.5))).toString())
   on(el, '.with', p > 0.5)
 }
 export const PhotosScene = () => (
-  <Scene draw={photos} seconds={10} still={0.85} className="card photos" label="A ride card: swiping through its photos while the route draws itself on a small glass tile. Bengaluru to Nandi Hills, 54.5 km, with Rajan and Ashish.">
-    <div className="window"><div className="reel"><i style={{ backgroundPosition: '50% 60%' }} /><i style={{ backgroundSize: '260%', backgroundPosition: '52% 78%' }} /><i style={{ backgroundSize: '300%', backgroundPosition: '22% 100%' }} /></div><span className="count">1/3</span></div>
+  <Scene draw={photos} seconds={10} still={0.85} className="card photos" label="A ride card: swiping through its photos while the route draws itself on a small glass tile. Bengaluru to Coorg, 248 km, with Rajan and Ashish.">
+    <div className="window"><div className="reel"><i style={{ backgroundPosition: '50% 70%' }} /><i style={{ backgroundSize: '240%', backgroundPosition: '72% 74%' }} /><i style={{ backgroundSize: '240%', backgroundPosition: '30% 98%' }} /></div><span className="count">1/3</span></div>
     <div className="glass"><svg viewBox="0 0 360 440"><path className="casing" d={ROAD} pathLength={1} /><path className="route" d={ROAD} pathLength={1} /></svg></div>
     <div className="facts">
-      <div className="stone-mini"><span>KM</span><b>54.5</b></div>
-      <div><p className="title">Nandi Hills sunrise</p><p>Bengaluru → Nandi Hills</p><small>1h 46m · 1 stop · 3 photos</small><p className="with"><i>R</i><i>A</i>With Rajan and Ashish</p></div>
+      <div className="stone-mini"><span>KM</span><b>248</b></div>
+      <div><p className="title">Ride to Coorg</p><p>Bengaluru → Coorg</p><small>5h 50m · 2 stops · 3 photos</small><p className="with"><i>R</i><i>A</i>With Rajan and Ashish</p></div>
     </div>
   </Scene>
 )

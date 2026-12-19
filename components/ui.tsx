@@ -110,11 +110,11 @@ export const Footer = ({ animated = true }: { animated?: boolean }) => (
 )
 
 /** A moment of the ride: a real photo, the app's own animation on glass over it, and the words on glass. */
-export function Moment({ id, time, title, children, scene, photo, alt, flip, focus }: {
-  id?: string; time?: string; title: string; children?: ReactNode; scene: ReactNode; photo: string; alt: string; flip?: boolean; focus?: string
+export function Moment({ id, time, title, children, scene, photo, alt, flip, top, focus }: {
+  id?: string; time?: string; title: string; children?: ReactNode; scene: ReactNode; photo: string; alt: string; flip?: boolean; top?: boolean; focus?: string
 }) {
   return (
-    <section id={id} className={`shot${flip ? ' shot--flip' : ''}`} aria-label={title}>
+    <section id={id} className={`shot${flip ? ' shot--flip' : ''}${top ? ' shot--top' : ''}`} aria-label={title}>
       <img className="shot__photo" src={photo} alt={alt} loading="lazy" style={focus ? { objectPosition: focus } : undefined} />
       <div className="shot__text glass-card">
         {time && <p className="chapter__time">{time}</p>}
