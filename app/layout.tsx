@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
-const description = 'Group rides, small on purpose. Plan the stops with your gang, find the places riders loved near you, ride on one map and keep everyone’s story. Join the riders on WhatsApp.'
+const description = 'Plan the stops with your gang, ride on one map, keep every memory. Join the riders on WhatsApp.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://roadbird.app'),
-  title: { default: 'Roadbird: the riders’ app that remembers every place', template: '%s · Roadbird' },
+  title: { default: 'Roadbird · Group rides, remembered together', template: '%s · Roadbird' },
   description,
   applicationName: 'Roadbird',
   icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
-  openGraph: { type: 'website', siteName: 'Roadbird', locale: 'en_IN', title: 'Ride together. Remember it together.', description, images: { url: '/og.jpg', width: 1200, height: 630, alt: 'A rider stopped at a viewpoint above Munnar' } },
-  twitter: { card: 'summary_large_image', title: 'Ride together. Remember it together.', description, images: { url: '/og.jpg', width: 1200, height: 630, alt: 'A rider stopped at a viewpoint above Munnar' } },
+  openGraph: { type: 'website', siteName: 'Roadbird', locale: 'en_IN', title: 'Roadbird · Ride together. Remember it together.', description, images: { url: '/og-kannur.jpg', width: 1200, height: 630, alt: 'Roadbird: two riders on their motorcycles on a wet beach near Kannur' } },
+  twitter: { card: 'summary_large_image', title: 'Roadbird · Ride together. Remember it together.', description, images: { url: '/og-kannur.jpg', width: 1200, height: 630, alt: 'Roadbird: two riders on their motorcycles on a wet beach near Kannur' } },
 }
 export const viewport: Viewport = { themeColor: '#1B1A17' }
 
