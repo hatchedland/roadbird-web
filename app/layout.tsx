@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description,
   applicationName: 'Roadbird',
   icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
-  openGraph: { type: 'website', siteName: 'Roadbird', locale: 'en_IN', title: 'Roadbird · Ride together. Remember it together.', description, images: { url: '/og-roadbird.jpg', width: 1200, height: 630, alt: 'Roadbird: two riders on their motorcycles on a wet beach near Kannur' } },
-  twitter: { card: 'summary_large_image', title: 'Roadbird · Ride together. Remember it together.', description, images: { url: '/og-roadbird.jpg', width: 1200, height: 630, alt: 'Roadbird: two riders on their motorcycles on a wet beach near Kannur' } },
+  openGraph: { type: 'website', siteName: 'Roadbird', locale: 'en_IN', title: 'Roadbird · Ride together. Remember it together.', description, images: { url: '/og-roadbird-2.jpg', width: 1200, height: 630, alt: 'Roadbird: two riders on their motorcycles on a wet beach near Kannur' } },
+  twitter: { card: 'summary_large_image', title: 'Roadbird · Ride together. Remember it together.', description, images: { url: '/og-roadbird-2.jpg', width: 1200, height: 630, alt: 'Roadbird: two riders on their motorcycles on a wet beach near Kannur' } },
 }
 export const viewport: Viewport = { themeColor: '#1B1A17' }
 
