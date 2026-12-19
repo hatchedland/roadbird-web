@@ -113,6 +113,7 @@ export function Moment({ id, time, title, children, scene, photo, alt, flip, top
 }) {
   return (
     <section id={id} className={`shot${flip ? ' shot--flip' : ''}${top ? ' shot--top' : ''}${portrait ? ' shot--portrait' : ''}`} aria-label={title}>
+      {portrait && <img className="shot__blur" src={photo} alt="" aria-hidden="true" loading="lazy" />}
       <img className="shot__photo" src={photo} alt={alt} loading="lazy" style={focus ? { objectPosition: focus } : undefined} />
       <div className="shot__text glass-card">
         {time && <p className="chapter__time">{time}</p>}

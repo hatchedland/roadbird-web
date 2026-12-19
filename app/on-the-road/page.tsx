@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'On the road', description: 'Mark a s
 export default function Page() {
   return <><Top here="/on-the-road" title="Eyes on the road" text="Plan it before you leave, then forget the phone. The riding screen never asks for your attention." />
     <main id="main" className="panels wrap">
-      <Moment portrait title="Mark a spot without looking" photo="/img/stop-flatlay-close.webp" focus="50% 30%" alt="Seen from above, a rider in full gear lies on a red tiled floor beside his loaded adventure motorcycle." scene={<RidingScene />}>
+      <Moment portrait title="Mark a spot without looking" photo="/img/stop-flatlay-close.webp" alt="Seen from above, a rider in full gear lies on a red tiled floor beside his loaded adventure motorcycle." scene={<RidingScene />}>
         <p>Say “Mark spot in Roadbird” through your headset. A chime says it’s saved.</p>
       </Moment>
       <Moment title="Leave before the rain" photo="/img/kannur-beach.webp" alt="Two riders on their motorcycles face each other on a wet beach under a grey sky." scene={<WeatherScene />}>
