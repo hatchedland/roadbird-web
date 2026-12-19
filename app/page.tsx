@@ -18,7 +18,7 @@ export default function Home() {
       <div className="hero hero--gang wrap">
         <div>
           <p className="kicker">Saturday, 6 am · Kannur</p>
-          <h1>Ride together. Remember it together.</h1>
+          <h1><span>Ride together.</span> <span>Remember it together.</span></h1>
           <p>Bring your gang, or find riders near you. Plan the stops, ride on one map, and come home with everyone’s spots on the same road.</p>
           <Join />
         </div>

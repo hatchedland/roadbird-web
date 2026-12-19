@@ -228,6 +228,10 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
 
 /* Group-first home page (2026-12-19): real riders and the app side by side */
 .hero--gang { grid-template-columns: 1fr 1fr; padding-bottom: 3rem; }
+/* Headline in three lines at most: "Ride together." on one, sized to the column; the rest takes two */
+.hero--gang > div:first-child { container-type: inline-size; }
+.hero--gang h1 { font-size: clamp(2rem, 10cqi, 4.6rem); }
+.hero--gang h1 span { display: block; } .hero--gang h1 span:first-child { white-space: nowrap; }
 .hero__media { position: relative; justify-self: end; width: 100%; max-width: 30rem; }
 .hero__photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; border-radius: 28px; }
 .seats { display: flex; gap: .35em; margin-top: .6em; } .seats i { flex: 1; height: .55em; border-radius: 1em; background: #E4DFD1; transition: background .3s; }
