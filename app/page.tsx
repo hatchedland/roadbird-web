@@ -33,7 +33,7 @@ export default function Home() {
         <p>See who’s out riding near you right now, and find riders who like the roads you do.</p>
       </Moment>
 
-      <Moment id="before" time="Saturday night" title="Plan the stops together" photo="/img/plan-kerala-hd.webp" focus="50% 42%" alt="A rider on a green sports bike checks his phone on a quiet lane lined with coconut palms." scene={<PlanScene />}>
+      <Moment id="before" time="Saturday night" title="Plan the stops together" photo="/img/plan-vstrom.webp" focus="50% 62%" alt="A rider in a helmet checks his phone beside three adventure motorcycles parked by a pine forest." scene={<PlanScene />}>
         <p>Riders suggest stops and vote. The host picks.</p>
       </Moment>
 
