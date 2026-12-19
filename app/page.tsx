@@ -39,7 +39,7 @@ export default function Home() {
           <h2 id="near-title">Stops riders loved, right where you are</h2>
         </div>
         <div className="feed" role="list" aria-label="From rides riders shared">
-          <div role="listitem"><Photo src="/img/stop-kmstone.webp" w={900} h={1200} alt="A smiling rider in riding gear sits on a km-stone beside an empty mountain highway." place="Km-stone on the Leh road" from="From Ashish’s ride" /></div>
+          <div role="listitem"><Photo src="/img/stop-lake.webp" w={900} h={1200} alt="A rider with arms wide open on red earth by a lake, clouds low over the hills." place="Lake under the clouds" from="From Sandeep’s ride" /></div>
           <div role="listitem"><Photo src="/img/stop-meadow.webp" w={900} h={1350} alt="A rider leans on his motorcycle in a meadow at the edge of a pine forest, helmet on the mirror." place="Meadow off the forest road" from="From Meera’s ride" /></div>
           <div role="listitem"><Photo className="photo--forest" src="/img/stop-forest.webp" w={1000} h={750} alt="Two motorcycles parked by a quiet road through the forest near Muthathi, a rider in a helmet standing at one of them." place="Forest road to Muthathi" from="From Rajan’s ride" /></div>
         </div>
