@@ -245,26 +245,24 @@ export const NumbersScene = () => (
   </Scene>
 )
 
-// Joining a hosted ride: two seats left, you take one.
+// Joining a hosted ride: six riders going, you make it seven.
 const join: Draw = (p, el) => {
   const going = p > 0.42 && p < 0.97
   on(el, '.cta', p > 0.34 && p < 0.4)
   on(el, '.cta', going, 'done')
   say(el, '.cta', going ? 'You’re going' : 'Join ride')
-  say(el, '.going', going ? '7 of 8 going · 1 seat left' : '6 of 8 going · 2 seats left')
+  say(el, '.going', going ? '7 riders going' : '6 riders going')
   on(el, '.new', going)
-  on(el, '.seats .you', going)
 }
 const JOINED: Face[] = ['Rajan', 'Ashish', 'Meera', 'Dev', 'Sana', 'Vikram'].map((name) => ({ name }))
 export const JoinScene = ({ riders = [] }: { riders?: Face[] }) => {
   const faces = [...riders, ...JOINED].slice(0, 6)
   return (
-  <Scene draw={join} seconds={7} still={0.7} className="card join" label={`A hosted ride to Kannur with 2 of 8 seats left. Tapping Join ride changes it to You're going, and 1 seat is left.`}>
+  <Scene draw={join} seconds={7} still={0.7} className="card join" label={`A hosted ride to Kannur with 6 riders going. Tapping Join ride changes it to You're going, and you join them: 7 riders going.`}>
     <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Ride to Kannur</p><small>Hosted by {faces[0].name} · 6:00 AM</small></div></div>
     <span className="cta">Join ride</span>
     <p>Meet at Kengeri, Mysuru Road · Steady</p>
-    <p className="going">6 of 8 going · 2 seats left</p>
-    <p className="seats">{Array.from({ length: 8 }, (_, i) => <i key={i} className={i < 6 ? 'taken' : i === 6 ? 'you' : ''} />)}</p>
+    <p className="going">6 riders going</p>
     <div className="faces">{faces.map((f) => <b key={f.name}><FaceIn face={f} /></b>)}<b className="new">Y</b></div>
   </Scene>
   )

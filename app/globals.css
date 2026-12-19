@@ -234,8 +234,6 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
 .hero--gang h1 span { display: block; } .hero--gang h1 span:first-child { white-space: nowrap; }
 .hero__media { position: relative; justify-self: end; width: 100%; max-width: 30rem; }
 .hero__photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; border-radius: 28px; }
-.seats { display: flex; gap: .35em; margin-top: .6em; } .seats i { flex: 1; height: .55em; border-radius: 1em; background: #E4DFD1; transition: background .3s; }
-.seats .taken { background: var(--asphalt); } .seats .you.on { background: var(--yellow); box-shadow: 0 0 0 .12em var(--asphalt); }
 .join .faces b { width: 2.3em; height: 2.3em; }
 
 /* Before · Near you · On the road · After */
