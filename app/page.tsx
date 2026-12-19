@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Arrive, Footer, Icon, Join, Moment, Nav, Photo, Road } from '@/components/ui'
 import { communityRiders } from '@/lib/riders'
-import { GroupScene, JoinScene, PlanScene, RidingScene, TrailScene } from '@/components/scenes'
+import { GroupScene, PlanScene, RidingScene, TrailScene } from '@/components/scenes'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
@@ -17,14 +17,13 @@ export default function Home() {
     <Nav /><header className="top">
       <div className="hero hero--gang wrap">
         <div>
-          <p className="kicker">Saturday, 6 am · Kannur · <span className="kicker__seats">1 seat left</span></p>
+          <p className="kicker">Saturday, 6 am · Kannur</p>
           <h1>Ride together. Remember it together.</h1>
           <p>Plan the stops with your gang, ride on one map, and come home with everyone’s spots on the same road.</p>
           <Join />
         </div>
         <div className="hero__media">
           <img className="hero__photo" src="/img/kannur-beach.webp" width={1280} height={960} fetchPriority="high" alt="Two riders on their motorcycles face each other on a wet beach, the sea behind them." />
-          <div className="hero__card"><JoinScene riders={riders} /></div>
         </div>
       </div></header><Road />
     <main id="main" className="panels wrap">
