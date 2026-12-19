@@ -1,13 +1,12 @@
 'use client'
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 
 /** One loop for every animated scene: each draws itself from its progress (0–1), only while on screen. */
 export type Draw = (p: number, el: HTMLElement) => void
 type Entry = { el: HTMLElement; draw: Draw; seconds: number; still: number; t: number; seen: boolean }
 
 const scenes = new Set<Entry>()
-const listeners = new Set<() => void>()
-let paused = false, frame = 0, last = 0
+let frame = 0, last = 0
 
 function tick(now: number) {
   frame = 0
@@ -17,14 +16,8 @@ function tick(now: number) {
   run()
 }
 function run() {
-  if (frame || paused || ![...scenes].some((s) => s.seen)) return
+  if (frame || ![...scenes].some((s) => s.seen)) return
   frame = requestAnimationFrame((now) => { if (now - last > 200) last = now; tick(now) })
-}
-function setPaused(value: boolean) {
-  paused = value
-  if (paused && frame) { cancelAnimationFrame(frame); frame = 0 }
-  listeners.forEach((l) => l())
-  run()
 }
 
 /** `still` is the moment shown with motion turned off; `label` is what a screen reader hears instead. */
@@ -47,11 +40,6 @@ export function Scene({ draw, seconds, still, label, className = '', children }:
       <div ref={ref} className={`scene ${className}`} role="img" aria-label={label}><div aria-hidden="true" className="scene__in">{children}</div></div>
     </div>
   )
-}
-
-export function MotionToggle() {
-  const isPaused = useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l) }, () => paused, () => false)
-  return <button type="button" className="motion" onClick={() => setPaused(!isPaused)}>{isPaused ? 'Play animations' : 'Pause animations'}</button>
 }
 
 // Helpers for drawing

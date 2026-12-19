@@ -5,5 +5,5 @@ import { Footer, Nav } from './ui'
 export const Legal = ({ name }: { name: 'privacy' | 'terms' }) => (
   <><Nav />
     <main id="main" className="legal" dangerouslySetInnerHTML={{ __html: readFileSync(`content/${name}.html`, 'utf8') }} />
-    <Footer animated={false} /></>
+    <Footer /></>
 )

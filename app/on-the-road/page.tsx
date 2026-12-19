@@ -9,7 +9,7 @@ export default function Page() {
       <Moment flip title="Mark a spot without looking" photo="/img/stop-kmstone.webp" focus="50% 40%" alt="A smiling rider in riding gear sits on a km-stone beside an empty mountain highway." scene={<RidingScene />}>
         <p>Say “Mark spot in Roadbird” through your headset. A chime says it’s saved.</p>
       </Moment>
-      <Moment title="Leave before the rain" photo="/img/nandi.webp" alt="The road up Nandi Hills at sunrise." scene={<WeatherScene />}>
+      <Moment title="Leave before the rain" photo="/img/kannur-beach.webp" alt="Two riders on their motorcycles face each other on a wet beach under a grey sky." scene={<WeatherScene />}>
         <p>When to leave to beat the rain and arrive in daylight.</p>
       </Moment>
       <ul className="promises" aria-label="Also">

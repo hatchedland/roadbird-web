@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { MotionToggle } from './scene'
 
 const PAGES = [['/on-the-road', 'On the road'], ['/after-the-ride', 'After the ride'], ['/together', 'Together']] as const
 
@@ -102,10 +101,9 @@ export const Arrive = ({ riders = [] }: { riders?: { name: string; photo: string
     </div><Join /></section>
 )
 
-export const Footer = ({ animated = true }: { animated?: boolean }) => (
+export const Footer = () => (
   <footer><div className="wrap">
-    <span>© 2026 Roadbird</span><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Use</Link>{animated && <MotionToggle />}
-    {animated && <span className="credit">The animations are drawings of the app, with made-up riders and rides. Photo: <a href="https://commons.wikimedia.org/wiki/File:Nandi_hills_breathtaking_sky_view.jpg">Nandi Hills</a> by Zlanat123, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped. Ride photos from <a href="https://www.pexels.com">Pexels</a>.</span>}
+    <span>© 2026 Roadbird</span><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Use</Link>
   </div></footer>
 )
 
