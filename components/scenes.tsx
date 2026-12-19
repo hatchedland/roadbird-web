@@ -259,8 +259,8 @@ const JOINED: Face[] = ['Rajan', 'Ashish', 'Meera', 'Dev', 'Sana', 'Vikram'].map
 export const JoinScene = ({ riders = [] }: { riders?: Face[] }) => {
   const faces = [...riders, ...JOINED].slice(0, 6)
   return (
-  <Scene draw={join} seconds={7} still={0.7} className="card join" label={`A hosted ride to Nandi Hills with 2 of 8 seats left. Tapping Join ride changes it to You're going, and 1 seat is left.`}>
-    <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Nandi Hills sunrise</p><small>Hosted by {faces[0].name} · 6:00 AM</small></div></div>
+  <Scene draw={join} seconds={7} still={0.7} className="card join" label={`A hosted ride to Kannur with 2 of 8 seats left. Tapping Join ride changes it to You're going, and 1 seat is left.`}>
+    <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Ride to Kannur</p><small>Hosted by {faces[0].name} · 6:00 AM</small></div></div>
     <span className="cta">Join ride</span>
     <p>Meet at Hebbal flyover · Steady</p>
     <p className="going">6 of 8 going · 2 seats left</p>
