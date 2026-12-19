@@ -150,17 +150,35 @@ export const OfflineScene = () => (
 )
 
 // A ride opens with its photos; the road draws itself on a pane of glass.
+// The section's own photo follows the card: whichever photo the card shows fills the background.
+export const RIDE_PHOTOS = [
+  { src: '/img/stop-river.webp', alt: 'Two friends cast a fishing net across a shallow river in the forest of Coorg, one standing on a rock.' },
+  { src: '/img/stop-paddy-dusk.webp', alt: 'A rider’s view over the handlebars at dusk: a narrow road between paddy fields and coconut palms.' },
+  { src: '/img/stop-pool.webp', alt: 'A rider resting at the edge of a pool after the ride, a tattooed arm on the tiles.' },
+]
+const follow = (el: Element, i: number) => {
+  const img = el.closest('.shot')?.querySelector<HTMLImageElement>('.shot__photo')
+  if (!img || img.dataset.slide === String(i)) return
+  img.dataset.slide = String(i)
+  img.style.opacity = '0'
+  const next = new Image(); next.src = RIDE_PHOTOS[i].src
+  Promise.all([next.decode().catch(() => {}), new Promise((r) => setTimeout(r, 250))]).then(() => {
+    if (img.dataset.slide !== String(i)) return
+    img.src = next.src; img.alt = RIDE_PHOTOS[i].alt; img.style.opacity = ''
+  })
+}
 const photos: Draw = (p, el) => {
   const x = ease(part(p, 0.26, 0.34)) + ease(part(p, 0.54, 0.62)) - 2 * ease(part(p, 0.92, 1))
   q(el, '.reel').style.transform = `translateX(${(-100 / 3) * x}%)`
   say(el, '.count', `${Math.round(x) + 1}/3`)
+  follow(el, Math.round(x))
   reveal(el, '.glass path', p > 0.96 ? 1 : ease(part(p, 0.04, 0.5)))
   say(el, '.stone-mini b', Math.round(248 * ease(part(p, 0.04, 0.5))).toString())
   on(el, '.with', p > 0.5)
 }
 export const PhotosScene = () => (
   <Scene draw={photos} seconds={10} still={0.85} className="card photos" label="A ride card, Coorg via the river: swiping through photos taken along the way while the route draws itself on a small glass tile. Bengaluru to Coorg, 248 km, with Rajan and Ashish.">
-    <div className="window"><div className="reel"><i style={{ backgroundPosition: '50% 70%' }} /><i style={{ backgroundSize: '240%', backgroundPosition: '72% 74%' }} /><i style={{ backgroundSize: '240%', backgroundPosition: '30% 98%' }} /></div><span className="count">1/3</span></div>
+    <div className="window"><div className="reel">{RIDE_PHOTOS.map((ph, i) => <i key={ph.src} style={{ backgroundImage: `url("${ph.src}")`, backgroundPosition: i === 0 ? '50% 70%' : '50% 50%' }} />)}</div><span className="count">1/3</span></div>
     <div className="glass"><svg viewBox="0 0 360 440"><path className="casing" d={ROAD} pathLength={1} /><path className="route" d={ROAD} pathLength={1} /></svg></div>
     <div className="facts">
       <div className="stone-mini"><span>KM</span><b>248</b></div>
