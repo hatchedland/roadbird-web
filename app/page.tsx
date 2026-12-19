@@ -49,7 +49,7 @@ export default function Home() {
         <p>One quiet line says who has dropped back.</p>
       </Moment>
 
-      <Moment time="Saw something?" title="Say “Mark spot”. Keep riding." photo="/img/nandi.webp" alt="The road up Nandi Hills at sunrise." scene={<RidingScene />}>
+      <Moment time="Saw something?" title="Say “Mark spot”. Keep riding." photo="/img/kannur-beach.webp" alt="Two riders on their motorcycles face each other on a wet beach, the sea behind them." scene={<RidingScene />}>
         <p>Name it later, over chai.</p>
       </Moment>
 
