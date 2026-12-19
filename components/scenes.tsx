@@ -1,5 +1,6 @@
 'use client'
 import { Scene, along, ease, on, part, q, reveal, say, type Draw } from './scene'
+import { RIDE_PHOTOS } from '@/lib/ride-photos'
 
 const ROAD = 'M64 452C92 392 60 344 112 300S236 256 224 194 152 112 262 44'
 const LANES = ['M-10 372 120 350 250 392 380 360', 'M-10 226 88 214 190 236 380 190', 'M300-10 286 120 330 250 312 460', 'M20-10 44 110 8 250', 'M-10 108 120 92 224 130 380 96', 'M150 460 190 360 180 300', 'M112 300 196 330 286 300', 'M224 194 300 214']
@@ -150,28 +151,13 @@ export const OfflineScene = () => (
 )
 
 // A ride opens with its photos; the road draws itself on a pane of glass.
-// The section's own photo follows the card: whichever photo the card shows fills the background.
-export const RIDE_PHOTOS = [
-  { src: '/img/stop-river.webp', alt: 'Two friends cast a fishing net across a shallow river in the forest of Coorg, one standing on a rock.' },
-  { src: '/img/stop-paddy-dusk.webp', alt: 'A rider’s view over the handlebars at dusk: a narrow road between paddy fields and coconut palms.' },
-  { src: '/img/stop-pool.webp', alt: 'A rider resting at the edge of a pool after the ride, a tattooed arm on the tiles.' },
-]
-const follow = (el: Element, i: number) => {
-  const img = el.closest('.shot')?.querySelector<HTMLImageElement>('.shot__photo')
-  if (!img || img.dataset.slide === String(i)) return
-  img.dataset.slide = String(i)
-  img.style.opacity = '0'
-  const next = new Image(); next.src = RIDE_PHOTOS[i].src
-  Promise.all([next.decode().catch(() => {}), new Promise((r) => setTimeout(r, 250))]).then(() => {
-    if (img.dataset.slide !== String(i)) return
-    img.src = next.src; img.alt = RIDE_PHOTOS[i].alt; img.style.opacity = ''
-  })
-}
+// The section behind slides through the same photos, in step (its track is .shot__track).
 const photos: Draw = (p, el) => {
   const x = ease(part(p, 0.26, 0.34)) + ease(part(p, 0.54, 0.62)) - 2 * ease(part(p, 0.92, 1))
   q(el, '.reel').style.transform = `translateX(${(-100 / 3) * x}%)`
   say(el, '.count', `${Math.round(x) + 1}/3`)
-  follow(el, Math.round(x))
+  const track = el.closest('.shot')?.querySelector<HTMLElement>('.shot__track')
+  if (track) track.style.transform = `translateX(${(-100 / 3) * x}%)`
   reveal(el, '.glass path', p > 0.96 ? 1 : ease(part(p, 0.04, 0.5)))
   say(el, '.stone-mini b', Math.round(248 * ease(part(p, 0.04, 0.5))).toString())
   on(el, '.with', p > 0.5)
