@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { Road } from './road'
 
 const PAGES = [['/on-the-road', 'On the road'], ['/after-the-ride', 'After the ride'], ['/together', 'Together']] as const
 
@@ -15,7 +16,7 @@ export function Nav({ here }: { here?: string }) {
     </div>
   )
 }
-export { Road } from './road'
+export { Road }
 
 export function Top({ here, title, text }: { here: string; title: string; text: string }) {
   return <><Nav here={here} /><header className="top"><div className="lead wrap"><h1>{title}</h1><p>{text}</p></div></header><Road /></>
