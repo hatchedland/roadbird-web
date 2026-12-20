@@ -15,7 +15,7 @@ export function Nav({ here }: { here?: string }) {
     </div>
   )
 }
-export const Road = () => <div className="road" aria-hidden="true"><i className="rider" /></div>
+export { Road } from './road'
 
 export function Top({ here, title, text }: { here: string; title: string; text: string }) {
   return <><Nav here={here} /><header className="top"><div className="lead wrap"><h1>{title}</h1><p>{text}</p></div></header><Road /></>
