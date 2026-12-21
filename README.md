@@ -37,6 +37,25 @@ sources:
 Body in Markdown. Tables work; raw HTML is shown as text.
 ```
 
+Photos chosen in the review app are saved as `public/img/blog/<slug>-<n>.jpg` in the same commit, placed in the body as
+`![alt](/img/blog/<slug>-1.jpg)` and listed in the front matter with their credit and licence:
+
+```md
+images:
+  - src: "/img/blog/hunter-350-vs-rebel-300-1.jpg"
+    alt: "Royal Enfield Hunter 350, side view"
+    width: 1280
+    height: 853
+    credit: "Jane Doe"
+    creditUrl: "https://commons.wikimedia.org/wiki/File:..."
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    source: "wikimedia"
+```
+
+Each listed image is shown as a figure with its credit; the first is the card thumbnail and the share image. An image the
+front matter doesn't list is shown as its alt text, and a listed file missing from `public/` fails the build.
+
 Values are JSON-quoted; `slug` must match the file name. A file that doesn't fit this shape fails the build with its
 name, so the live site keeps the last good version. With no posts, `/blog` says the first posts are on their way.
 - `components/scenes.tsx`: the animated scenes. Each one draws itself from its progress (0 to 1); `still` is the moment shown when motion is turned off.

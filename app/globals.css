@@ -447,3 +447,10 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
 .post__sources ul, .post__more ul { list-style: none; display: grid; gap: .55rem; font-size: .95rem; }
 .post__sources span, .post__more span { color: var(--muted); }
 .post__more li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+/* Blog photos: placed in the body by the review app, always with their credit (2026-12-21) */
+.post__figure { margin: 1.75rem 0; }
+.post__figure img { display: block; width: 100%; height: auto; border-radius: 18px; background: #e9e4d6; }
+.post__figure figcaption { margin-top: .5rem; font-size: .85rem; line-height: 1.4; color: var(--muted); }
+.post__figure figcaption a { color: inherit; }
+.post-card--image { padding-top: 0; overflow: hidden; }
+.post-card__img { display: block; width: calc(100% + 3rem); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 -1.5rem .35rem; background: #e9e4d6; }
