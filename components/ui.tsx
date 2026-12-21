@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Road } from './road'
 
-const PAGES = [['/on-the-road', 'On the road'], ['/after-the-ride', 'After the ride'], ['/together', 'Together']] as const
+const PAGES = [['/on-the-road', 'On the road'], ['/after-the-ride', 'After the ride'], ['/together', 'Together'], ['/blog', 'Blog']] as const
 
 export function Nav({ here }: { here?: string }) {
   return (
@@ -104,7 +104,7 @@ export const Arrive = ({ riders = [] }: { riders?: { name: string; photo: string
 
 export const Footer = () => (
   <footer><div className="wrap">
-    <span>© 2026 Roadbird</span><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Use</Link>
+    <span>© 2026 Roadbird</span><Link href="/blog">Blog</Link><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Use</Link>
   </div></footer>
 )
 

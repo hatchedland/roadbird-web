@@ -11,6 +11,34 @@ npm run build   # static site in out/
 A push to `main` builds and publishes it to https://roadbird.app (`.github/workflows/deploy.yml`, GitHub Pages).
 
 - `app/`: one folder per page. `content/`: the wording of the Privacy Policy and Terms.
+
+## Blog
+
+`/blog` lists posts and `/blog/<slug>` shows one. Each post is a Markdown file in `content/blog/<slug>.md`, read at build
+time (`lib/blog.ts`). The review app in roadbird-blog-news commits these files when a draft is approved and posted, and
+the push to `main` publishes them.
+
+```md
+---
+title: "Hunter 350 vs Rebel 300: which one for you?"
+slug: "hunter-350-vs-rebel-300"
+description: "Under 155 characters, used as the meta description and on the card."
+date: "2026-12-21"
+pillar: "comparison"
+keyword: "hunter 350 vs rebel 300"
+readTimeMin: 5
+sources:
+  - title: "Article the facts came from"
+    name: "Autocar India"
+    url: "https://..."
+---
+# Title (dropped: the page prints the title itself)
+
+Body in Markdown. Tables work; raw HTML is shown as text.
+```
+
+Values are JSON-quoted; `slug` must match the file name. A file that doesn't fit this shape fails the build with its
+name, so the live site keeps the last good version. With no posts, `/blog` says the first posts are on their way.
 - `components/scenes.tsx`: the animated scenes. Each one draws itself from its progress (0 to 1); `still` is the moment shown when motion is turned off.
 
 ## Community riders' faces

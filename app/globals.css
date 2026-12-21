@@ -418,3 +418,32 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
   .bar .nav { flex-wrap: wrap; gap: 0 1rem; } .nav .brand { flex-basis: auto; }
   .nav__links { order: 3; flex-basis: 100%; gap: 1.1rem; overflow-x: auto; }
 }
+
+/* Blog: list of ride notes and a readable post page */
+.blog { padding-top: 2.5rem; padding-bottom: 4rem; }
+.blog__empty { color: var(--muted); font-size: 1.15rem; }
+.blog__list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: var(--gap); }
+.post-card { display: flex; flex-direction: column; gap: .6rem; height: 100%; background: #fff; border-radius: 18px; padding: 1.35rem 1.5rem; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.post-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(27, 26, 23, .08); }
+.post-card h2 { font-stretch: 112%; font-weight: 800; font-size: 1.3rem; line-height: 1.2; text-wrap: balance; }
+.post-card p:last-child { color: var(--muted); }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; font-size: .9rem; color: var(--muted); }
+.post-pillar { background: var(--yellow); color: var(--asphalt); font-weight: 700; font-size: .8rem; padding: .15rem .6rem; border-radius: 999px; text-decoration: none; }
+.post { max-width: 46rem; margin: 0 auto; padding: 2.5rem var(--edge) 4rem; }
+.post__head { margin-bottom: 2rem; } .post__head .post-meta { margin-bottom: 1rem; }
+.post__head h1 { font-stretch: 125%; font-weight: 900; font-size: clamp(2rem, 5.5vw, 3rem); line-height: 1.05; text-wrap: balance; }
+.post__body { font-size: 1.1rem; line-height: 1.7; }
+.post__body > * + * { margin-top: 1.1rem; }
+.post__body h2 { font-stretch: 112%; font-weight: 800; font-size: 1.5rem; line-height: 1.2; margin-top: 2.5rem; }
+.post__body h3 { font-stretch: 106%; font-weight: 700; font-size: 1.2rem; margin-top: 1.8rem; }
+.post__body ul, .post__body ol { padding-left: 1.3rem; } .post__body li + li { margin-top: .4rem; }
+.post__body a, .post__sources a, .post__more a { text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.post__body table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .95rem; line-height: 1.45; background: #fff; border-radius: 14px; }
+.post__body th, .post__body td { padding: .6rem .85rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(27, 26, 23, .08); min-width: 7rem; }
+.post__body th { font-weight: 700; background: rgba(245, 196, 0, .18); }
+.post__body blockquote { border-left: 4px solid var(--yellow); padding-left: 1rem; color: var(--muted); }
+.post__sources, .post__more { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(27, 26, 23, .12); }
+.post__sources h2, .post__more h2 { font-stretch: 112%; font-weight: 800; font-size: 1.1rem; margin-bottom: .75rem; }
+.post__sources ul, .post__more ul { list-style: none; display: grid; gap: .55rem; font-size: .95rem; }
+.post__sources span, .post__more span { color: var(--muted); }
+.post__more li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
