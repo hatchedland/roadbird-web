@@ -27,6 +27,7 @@
       <li><strong>Songs:</strong> the title, artist, time and place of songs you play during a ride. On iPhone this comes only from the Music app; on Android from the music app that is playing, through notification access you grant.</li>
       <li><strong>Friends and chat:</strong> your friends and friend requests, rides and photos you share, live positions while you share a ride live, chat messages, places and photos you send, and reports and blocks you make.</li>
       <li><strong>Group and hosted rides:</strong> who you ride with, your position while you ride in a group, and the rides you host or join, with their meeting point, time, destination and notes.</li>
+      <li><strong>Notifications, if you turn them on:</strong> an address for your phone that Apple or Google gives us, your phone's type and time zone, and which notifications you want. While you record a ride we also note that you are riding, so that nothing is sent to you until you end it.</li>
       <li><strong>Privacy settings:</strong> your privacy zones and whether the start and end of shared rides are hidden.</li>
     </ul>
     <p>We do not use advertising or analytics services, and we do not track you across other apps or websites.</p>
@@ -39,6 +40,7 @@
       <li>To provide the app: record and keep your rides and spots, sync them between your phones, and show them back to you.</li>
       <li>To share what you choose with the people you choose, and to show a group ride to the riders in it.</li>
       <li>To pick which of your own songs names a stretch of road on your ride's map, by how many Roadbird riders played the same song. It is used only to order your own songs: nobody is told who played a song or how many did.</li>
+      <li>To notify you about messages, friend requests and rides you are invited to, if you turn notifications on.</li>
       <li>To keep the community safe: review reported messages, reviews and pages, and act on them.</li>
       <li>To keep the service working and secure.</li>
     </ul>
@@ -71,14 +73,16 @@
     <ul>
       <li><strong>Supabase</strong>: hosts your account, database and files.</li>
       <li><strong>Google Maps Platform</strong>: maps, place search and names, routes and weather. Locations and search text are sent to Google when you use these features, under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
-      <li><strong>Apple</strong>: Sign in with Apple, and street addresses and town names on iPhone.</li>
-      <li><strong>Google</strong>: Sign in with Google, and location services on Android.</li>
+      <li><strong>Apple</strong>: Sign in with Apple, street addresses and town names on iPhone, and delivering notifications to iPhones.</li>
+      <li><strong>Google</strong>: Sign in with Google, location services on Android, and delivering notifications to Android phones (Firebase Cloud Messaging).</li>
       <li><strong>Google Cloud</strong>: works out the speed chart of a group ride from the riders' tracks. It sends back speeds over time, never a position, and keeps no copy of the tracks.</li>
     </ul>
+    <p>A notification contains the name of the rider it is about and, for a chat, the group's name and the message text. These pass through Apple or Google on the way to your phone. Turn off <strong>Show message text</strong> in Settings to leave the message text out.</p>
     <p>These companies are our Data Processors: they act only on our instructions and under contracts that require them to protect your data. Your data may be stored and processed outside India by them, in countries the Government of India has not restricted under section 16 of the DPDP Act. We do not sell your data or share it with anyone else, unless the law requires it (for example, a lawful request from a government agency).</p>
 
     <h2>How long we keep it</h2>
     <p>We keep your data while you have an account. When you delete a ride, spot or shared ride, it is removed from your account. Deleting a ride also deletes the photos you added to it, and removing a photo from a ride deletes our copies of it, including the one you shared. If you are offline, this happens the next time the app connects. When you delete your account, everything in it is deleted for good: rides, tracks, spots, songs, friends, your profile photo, the photos you added to rides, shared rides and photos, reviews, rides you host, and live positions. Chat messages you sent, and reports and blocks you made, are deleted with your account.</p>
+    <p>We forget your phone's notification address when you sign out, turn notifications off or delete your account. Our list of notifications to send holds no message text and is cleared after about two days.</p>
     <p>We also erase your data once it is no longer needed for the purpose you gave it for, or when you withdraw consent. The one exception the law makes: the DPDP Rules require us to keep records of access to the service (sign-in and server logs, which can include your account identifier, IP address and times) for <strong>one year</strong>, even after you delete your account. They are used only for that legal purpose and then deleted.</p>
 
     <h2>Your rights</h2>
