@@ -59,7 +59,7 @@ export default function Home() {
       </Moment>
 
       <Moment id="after" stacked time="Sunday evening" title="Everyone’s story, on one map" photo="/img/gang-five.webp" alt="Five riders in helmets sit on their adventure motorcycles side by side on a road lined with palm trees." scene={<TrailScene riders={riders} />}>
-        <p>Every rider’s spots, photos and songs, where they happened.</p>
+        <p>Everyone’s spots and photos, where they happened.</p>
       </Moment>
 
       <ul className="promises" aria-label="Also">

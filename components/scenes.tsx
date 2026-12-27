@@ -173,28 +173,21 @@ export const PhotosScene = () => (
   </Scene>
 )
 
-// Tap a stop for its photos, a note for its songs.
+// Tap a stop for its photos.
 const memory: Draw = (p, el) => {
-  reveal(el, '.casing,.route', ease(part(p, 0, 0.2)) * (p > 0.98 ? 0 : 1))
-  on(el, '.cam', p > 0.18 && p < 0.98)
-  on(el, '.note', p > 0.1 && p < 0.98)
-  const finger = q(el, '.finger')
-  const second = p > 0.58
-  finger.setAttribute('transform', second ? 'translate(112 300)' : 'translate(224 176)')
-  finger.classList.toggle('on', (p > 0.22 && p < 0.29) || (p > 0.6 && p < 0.67))
-  on(el, '.drawer--photos', p > 0.28 && p < 0.55)
-  on(el, '.drawer--songs', p > 0.66 && p < 0.93)
+  reveal(el, '.casing,.route', ease(part(p, 0, 0.3)) * (p > 0.98 ? 0 : 1))
+  on(el, '.cam', p > 0.27 && p < 0.98)
+  on(el, '.finger', p > 0.36 && p < 0.47)
+  on(el, '.drawer--photos', p > 0.45 && p < 0.92)
 }
 export const MemoryScene = () => (
-  <Scene draw={memory} seconds={11} still={0.45} className="half tall" label="Tapping a stop on the ride's map opens the photos taken there. Tapping a note opens the songs played on that stretch.">
+  <Scene draw={memory} seconds={7} still={0.65} className="half tall" label="Tapping a stop on the ride's map opens the photos taken there.">
     <Map>
       <Route />
-      <g className="note" transform="translate(112 300)"><g className="pop"><circle r="14" /><path d="M-3 5V-6l8-2V3M-3 5a3 2.4 0 1 1-1-2M5 3a3 2.4 0 1 1-1-2" /></g></g>
       <Pin className="cam" x={224} y={194} fill="#6B3FA0"><path d="M-8-31h4l2-3h4l2 3h4v12H-8Z" fill="#fff" /><circle cy="-25" r="3" fill="#6B3FA0" /></Pin>
-      <g className="finger"><circle r="22" /></g>
+      <g className="finger" transform="translate(224 176)"><circle r="22" /></g>
     </Map>
     <div className="drawer drawer--photos"><p className="title">Ghat viewpoint</p><small>km 41 · 6:34 AM · 3 photos</small><div className="thumbs"><i style={{ backgroundPosition: '50% 60%' }} /><i style={{ backgroundSize: '420%', backgroundPosition: '52% 78%' }} /><i style={{ backgroundSize: '480%', backgroundPosition: '22% 100%' }} /></div></div>
-    <div className="drawer drawer--songs"><p className="title">On the road</p><small>41 km · 1 h 10 min</small><ul><li>Open Throttle<span>5:42 AM</span></li><li>Chai at Dawn<span>5:56 AM</span></li><li>Last Hairpin<span>6:11 AM</span></li></ul></div>
   </Scene>
 )
 
