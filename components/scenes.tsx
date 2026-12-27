@@ -265,6 +265,23 @@ export const JoinScene = ({ riders = [] }: { riders?: Face[] }) => {
   )
 }
 
+// A place you and a friend both saved: ask to ride along, and it goes to your chat.
+const ask: Draw = (p, el) => {
+  const asked = p > 0.4 && p < 0.97
+  on(el, '.cta', p > 0.32 && p < 0.38)
+  on(el, '.cta', asked, 'done')
+  say(el, '.cta', asked ? 'Sent to Ashish' : 'Ask to ride along')
+  on(el, '.ask__mine', asked)
+  on(el, '.ask__reply', p > 0.62 && p < 0.97)
+}
+export const AskScene = () => (
+  <Scene draw={ask} seconds={8} still={0.8} className="card ask" label="You and Ashish both want to go to a waterfall off the ghat road. Tapping Ask to ride along sends Ashish a message, and Ashish answers: Sunday, 6 AM?">
+    <div className="ask__top"><div className="faces"><b>Y</b><b>A</b></div><div><p className="title">Waterfall off the ghat road</p><small>You and Ashish both want to go</small></div></div>
+    <span className="cta">Ask to ride along</span>
+    <div className="ask__chat"><p className="ask__mine">Want to ride here together?</p><p className="ask__reply">Yes! Sunday, 6 AM?</p></div>
+  </Scene>
+)
+
 // The night before: riders who joined suggest stops and vote; the host puts one on the route.
 const plan: Draw = (p, el) => {
   const voted = p > 0.24 && p < 0.97

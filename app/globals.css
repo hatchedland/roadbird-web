@@ -132,6 +132,8 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
 .numbers dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; margin-top: 2em; } .numbers dt { font-size: 1.35em; color: var(--muted); } .numbers dd { font-size: 2.3em; font-weight: 800; font-stretch: 110%; font-variant-numeric: tabular-nums; }
 
 .join__top { display: flex; gap: 1.2em; align-items: center; } .date { flex: none; width: 5.2em; border-radius: 1.2em; background: var(--asphalt); color: var(--yellow); text-align: center; font-weight: 700; padding: .7em 0 .5em; } .date b { display: block; color: var(--chalk); font-size: 2.4em; line-height: 1; font-weight: 900; font-stretch: 115%; }
+.ask__top { display: flex; gap: 1.2em; align-items: center; } .ask__top .faces { flex: none; margin: 0; gap: 0; } .ask__top .faces b + b { margin-left: -.55em; background: var(--yellow); color: var(--asphalt); box-shadow: 0 0 0 .15em #fff; }
+.ask__chat { display: grid; gap: .8em; } .scene .ask__chat p { padding: .5em .9em; border-radius: 1.1em; opacity: 0; transform: translateY(.5em); transition: opacity .3s, transform .3s; } .scene .ask__chat p.on { opacity: 1; transform: none; } .ask__mine { justify-self: end; background: var(--yellow); } .ask__reply { justify-self: start; background: #EFEBDF; }
 .cta { display: grid; place-items: center; margin: 1em 0 .8em; height: 3.1em; border-radius: 9em; background: var(--yellow); font-weight: 800; font-size: 1.7em; transition: .25s; } .cta.on { transform: scale(.96); } .scene .cta.done { background: var(--asphalt); color: #F6F3EA; }
 .scene .going { font-weight: 800; margin-top: .9em; } .faces { display: flex; gap: .7em; margin-top: .8em; } .faces b { width: 2.6em; height: 2.6em; font-size: 1.5em; border-radius: 50%; display: grid; place-items: center; background: var(--asphalt); color: var(--yellow); } .faces .new { background: var(--yellow); color: var(--asphalt); transform: scale(0); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); } .faces .new.on { transform: none; }
 
@@ -255,7 +257,7 @@ footer .credit { flex-basis: 100%; font-size: .85rem; }
 .feature--feed .feature__text { display: grid; grid-template-columns: 5fr 4fr; column-gap: clamp(1.25rem, 4vw, 3rem); align-items: end; }
 .feature--feed .feature__text > * { grid-column: 1; justify-self: start; }
 .feature--feed .feature__text > h2 { margin-bottom: 0; }
-.feature--feed .feature__text > p:not(.chapter__time):not(.chapter__line) { grid-column: 2; grid-row: 3; margin: 0; }
+.feature--feed .feature__text > p:not(.chapter__time):not(.chapter__line) { grid-column: 2; grid-row: 2; margin: 0; }
 .feature--feed .feature__text > .more { grid-column: 2; grid-row: 4; }
 .feature--feed .feature__scene { border-radius: 22px; overflow: hidden; } .feature--feed .feature__scene .scene-box { max-width: none; }
 .feed { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }

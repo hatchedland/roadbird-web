@@ -42,6 +42,7 @@ export default function Home() {
         <div className="feature__text">
           <p className="chapter__time">Near you</p>
           <h2 id="near-title">Stops riders loved, right where you are</h2>
+          <p>Roadbird shows places worth riding to that you haven’t been, and says why: a friend gave it 5 stars, or riders stopped there.</p>
         </div>
         <div className="feed" role="list" aria-label="From rides riders shared">
           <div role="listitem"><Photo src="/img/stop-lake-sandeep.webp" w={1200} h={1600} alt="A rider with arms wide open on red earth by a lake, clouds low over the hills." place="Lake under the clouds" from="From Sandeep’s ride" /></div>
