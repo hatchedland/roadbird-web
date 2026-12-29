@@ -9,7 +9,7 @@ export function Nav({ here }: { here?: string }) {
     <div className="bar">
       <nav className="nav wrap" aria-label="Main">
         <a className="skip" href="#main">Skip to content</a>
-        <Link className="brand" href="/"><img src="/icon-512.png" alt="" width="34" height="34" />Roadbird</Link>
+        <Link className="brand" href="/"><img src="/img/logo.webp" alt="" width="34" height="34" />Roadbird</Link>
         <span className="nav__links">{PAGES.map(([href, name]) => <Link key={href} href={href} aria-current={here === href ? 'page' : undefined}>{name}</Link>)}</span>
         <Join small />
       </nav>

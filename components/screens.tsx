@@ -32,7 +32,7 @@ export const StoryPhone = ({ riders = [] }: { riders?: Face[] }) => {
     <Phone draw={story} seconds={14} still={0.4} className="p-story" label={`A finished group ride on one map: the road in yellow, with a chai stall, a fort and a viewpoint that three riders marked. A drawer shows the chai stall, with ${a.name}'s line: order the ginger chai, park at the back.`}
       lifts={<>
         <Lift className="l1"><Avatar face={a} /><span><b>“Order the ginger chai”</b><small>{a.name}, km 23</small></span></Lift>
-        <Lift className="l2" photo><img src="/img/stop-paddy-dusk.webp" alt="" /><span>Paddy road, 6:12 PM</span></Lift>
+        <Lift className="l2" photo><img src="/img/phone/stop-paddy-dusk.webp" alt="" loading="lazy" /><span>Paddy road, 6:12 PM</span></Lift>
       </>}>
       <div className="p-map p-map--full"><Map><Route /><Spot className="s1" fill="#B3470F" kind="chai" by="2" /><Spot className="s2" fill="#A3215F" kind="fort" by={b.name[0]} /><Spot className="s3" fill="#6B3FA0" kind="view" /></Map></div>
       <div className="who-row"><span><i className="who-all"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.300 0-7 1.200-7 3.500V19h14v-2.500C15 14.200 10.300 13 8 13Zm8 0h-1c1.200.8 2 2 2 3.500V19h6v-2.500c0-2.300-4.700-3.500-7-3.500Z" /></svg></i>Group</span><span><Avatar face={{ name: 'You' }} />You</span><span><Avatar face={a} />{a.name}</span><span><Avatar face={b} />{b.name}</span></div>
@@ -40,7 +40,7 @@ export const StoryPhone = ({ riders = [] }: { riders?: Face[] }) => {
         <div className="sheet__top"><i className="tile tile--round"><svg viewBox="-12 -12 24 24"><path d="M-6-2H6L4.500 8h-9ZM-3-9q2 2 0 4M2-9q2 2 0 4" /></svg></i><div><b className="t2">Chai stall, Airport Road</b><small>Food &amp; chai · km 23 · 4 photos</small></div></div>
         <div className="said"><Avatar face={{ name: 'You' }} /><div><b>You</b> <small>5:56 AM</small><span>Opens at 5, the bun maska goes first</span></div></div>
         <div className="said"><Avatar face={a} /><div><b>{a.name}</b> <small>5:58 AM</small><span>Order the ginger chai, park at the back</span></div></div>
-        <div className="strip"><img src="/img/stop-meadow.webp" alt="" /><img src="/img/stop-river.webp" alt="" /><img src="/img/stop-pool.webp" alt="" /></div>
+        <div className="strip"><img src="/img/phone/stop-meadow.webp" alt="" loading="lazy" /><img src="/img/phone/stop-river.webp" alt="" loading="lazy" /><img src="/img/phone/stop-pool.webp" alt="" loading="lazy" /></div>
       </div>
     </Phone>
   )
@@ -126,21 +126,21 @@ const near: Draw = (p, el) => {
 }
 const Post = ({ who, when, src, name, where, likes, first }: { who: string; when: string; src: string; name: string; where: string; likes: string; first?: boolean }) => (
   <div className="post-in"><div className="post-in__who"><Avatar face={{ name: who }} /><span><b>{who}</b><small>{when}</small></span></div>
-    <img src={src} alt="" /><div className="post-in__text"><b className="t2">{name}</b><small>{where}</small><Stars />
+    <img src={src} alt="" loading="lazy" /><div className="post-in__text"><b className="t2">{name}</b><small>{where}</small><Stars />
       <span className="post-in__like"><svg viewBox="0 0 24 24" className={first ? 'heart' : ''}><path d="M12 20.500S3 15.200 3 8.900C3 6 5.200 4 7.700 4 9.500 4 11 5 12 6.500 13 5 14.500 4 16.300 4 18.800 4 21 6 21 8.900c0 6.300-9 11.600-9 11.600Z" /></svg><i className={first ? 'likes' : ''}>{likes}</i></span></div></div>
 )
 export const NearPhone = () => (
   <Phone draw={near} seconds={12} still={0.3} className="p-near" label="The feed called From the road: Sandeep gave a lake under the clouds 5 stars, with a photo, and Ashish a waterfall off the ghat road."
     lifts={<>
-      <Lift className="l1" photo><img src="/img/stop-waterfall.webp" alt="" /><span>Waterfall off the ghat road</span></Lift>
-      <Lift className="l2" photo><img src="/img/stop-forest.webp" alt="" /><span>Forest road to Muthathi</span></Lift>
+      <Lift className="l1" photo><img src="/img/phone/stop-waterfall.webp" alt="" loading="lazy" /><span>Waterfall off the ghat road</span></Lift>
+      <Lift className="l2" photo><img src="/img/phone/stop-forest.webp" alt="" loading="lazy" /><span>Forest road to Muthathi</span></Lift>
       <Lift className="l3"><i className="tick tick--ink"><Glyph name="star" /></i><span><b>Want to go</b><small>On your wishlist</small></span></Lift>
     </>}>
     <div className="feed-in">
       <div className="feed-in__head"><b className="t1">From the road</b><em>Share a place</em></div>
       <span className="seg seg--wide"><i className="on">All</i><i>Mine</i><i>Friends</i></span>
-      <Post first who="Sandeep" when="Yesterday, 5:40 PM" src="/img/stop-lake-sandeep.webp" name="Lake under the clouds" where="Viewpoint near Sakleshpur" likes="9" />
-      <Post who="Ashish" when="Sunday, 11:20 AM" src="/img/stop-waterfall.webp" name="Waterfall off the ghat road" where="Nature near Madikeri" likes="14" />
+      <Post first who="Sandeep" when="Yesterday, 5:40 PM" src="/img/phone/stop-lake-sandeep.webp" name="Lake under the clouds" where="Viewpoint near Sakleshpur" likes="9" />
+      <Post who="Ashish" when="Sunday, 11:20 AM" src="/img/phone/stop-waterfall.webp" name="Waterfall off the ghat road" where="Nature near Madikeri" likes="14" />
     </div>
   </Phone>
 )
@@ -152,18 +152,18 @@ const after: Draw = (p, el) => {
   q(el, '.stops').style.transform = `translateX(${-25.5 * x}em)`
   lift(el, '.l1', p > 0.2); lift(el, '.l2', p > 0.28)
 }
-const STOPS = [['/img/stop-river.webp', 'km 96 · 9:10 AM', 'River crossing', 'Nature · Rajan’s spot'], ['/img/stop-meadow.webp', 'km 142 · 11:25 AM', 'Meadow above the pass', 'Viewpoint · your spot'], ['/img/stop-paddy-dusk.webp', 'km 231 · 6:12 PM', 'Paddy road', 'Road · Ashish’s spot']] as const
+const STOPS = [['/img/phone/stop-river.webp', 'km 96 · 9:10 AM', 'River crossing', 'Nature · Rajan’s spot'], ['/img/phone/stop-meadow.webp', 'km 142 · 11:25 AM', 'Meadow above the pass', 'Viewpoint · your spot'], ['/img/phone/stop-paddy-dusk.webp', 'km 231 · 6:12 PM', 'Paddy road', 'Road · Ashish’s spot']] as const
 export const AfterPhone = () => (
   <Phone draw={after} seconds={13} still={0.4} className="p-after" label="A finished ride's page, Coorg via the river: the road on a map, then every stop as a card with its photos: a river crossing, a meadow above the pass and a paddy road at dusk."
     lifts={<>
       <Lift className="l1"><Avatar face={{ name: 'Ashish' }} /><span><Stars /><small>“Best Sunday this year”</small></span></Lift>
-      <Lift className="l2" photo><img src="/img/stop-pool.webp" alt="" /><span>Rajan’s photo</span></Lift>
+      <Lift className="l2" photo><img src="/img/phone/stop-pool.webp" alt="" loading="lazy" /><span>Rajan’s photo</span></Lift>
     </>}>
     <div className="back-row"><Glyph name="back" /><Glyph name="share" /></div>
     <b className="t0">Coorg, via the river</b>
     <div className="host host--page"><span className="stack"><Avatar face={{ name: 'You' }} /><Avatar face={{ name: 'Rajan' }} /><Avatar face={{ name: 'Ashish' }} /></span>With Rajan and Ashish</div>
     <div className="p-map p-map--ride"><Map road={HOSTED}><Route road={HOSTED} /><circle cx="130" cy="216" r="7" fill="#2E7D4F" stroke="#fff" strokeWidth="3" /><circle cx="262" cy="232" r="7" fill="#6B3FA0" stroke="#fff" strokeWidth="3" /></Map></div>
     <b className="t2 pad">Spots on this ride · 3</b>
-    <div className="stops">{STOPS.map(([src, at, name, kind]) => <div key={name}><span className="stops__photo"><img src={src} alt="" /><em>{at}</em></span><b className="t2">{name}</b><small>{kind}</small></div>)}</div>
+    <div className="stops">{STOPS.map(([src, at, name, kind]) => <div key={name}><span className="stops__photo"><img src={src} alt="" loading="lazy" /><em>{at}</em></span><b className="t2">{name}</b><small>{kind}</small></div>)}</div>
   </Phone>
 )
