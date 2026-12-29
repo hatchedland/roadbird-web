@@ -48,11 +48,20 @@ export const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 /
 export const q = <T extends Element = HTMLElement>(el: Element, s: string) => el.querySelector(s) as T
 export const on = (el: Element, s: string, yes: boolean, name = 'on') => q(el, s).classList.toggle(name, yes)
 export const say = (el: Element, s: string, text: string) => { const n = q(el, s); if (n.textContent !== text) n.textContent = text }
-/** Puts an SVG marker a share of the way along a road. */
+/** Sets an attribute only when it changes: scenes draw every frame, and the browser restyles SVG on every write. */
+const put = (n: Element, name: string, value: string) => { if (n.getAttribute(name) !== value) n.setAttribute(name, value) }
+const lengths = new WeakMap<Element, number>()
+const placed = new WeakMap<Element, number>()
+/** Puts an SVG marker a share of the way along a road; measuring a road is slow, so a marker that hasn't moved is left alone. */
 export function along(el: Element, road: string, marker: string, share: number) {
+  const n = q(el, marker)
+  if (placed.get(n) === share) return
+  placed.set(n, share)
   const path = q<SVGPathElement>(el, road)
-  const at = path.getPointAtLength(path.getTotalLength() * Math.max(0, Math.min(1, share)))
-  q(el, marker).setAttribute('transform', `translate(${at.x} ${at.y})`)
+  let length = lengths.get(path)
+  if (length === undefined) lengths.set(path, length = path.getTotalLength())
+  const at = path.getPointAtLength(length * Math.max(0, Math.min(1, share)))
+  n.setAttribute('transform', `translate(${at.x} ${at.y})`)
 }
 export const reveal = (el: Element, road: string, share: number) =>
-  el.querySelectorAll(road).forEach((r) => r.setAttribute('stroke-dasharray', `${Math.max(0.0001, share)} 2`))
+  el.querySelectorAll(road).forEach((r) => put(r, 'stroke-dasharray', `${Math.max(0.0001, share)} 2`))
