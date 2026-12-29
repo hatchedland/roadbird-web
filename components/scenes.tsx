@@ -9,7 +9,7 @@ const LANES = ['M-10 372 120 350 250 392 380 360', 'M-10 226 88 214 190 236 380 
 const SHARED = 'M62 300C104 214 146 330 196 244S256 166 298 150'
 
 /** A map of our own, drawn in the app's colours. */
-function Map({ dark, road = ROAD, children }: { dark?: boolean; road?: string; children?: React.ReactNode }) {
+export function Map({ dark, road = ROAD, children }: { dark?: boolean; road?: string; children?: React.ReactNode }) {
   return (
     <svg className={dark ? 'map map--dark' : 'map'} viewBox="0 0 360 440" preserveAspectRatio="xMidYMid slice">
       <path className="map__green" d="M180-10C260 10 330-10 372 30V120C320 92 250 112 206 70Z" />
@@ -20,14 +20,14 @@ function Map({ dark, road = ROAD, children }: { dark?: boolean; road?: string; c
     </svg>
   )
 }
-const Route = ({ road = ROAD }) => <><path className="casing" d={road} pathLength={1} /><path className="route" d={road} pathLength={1} /></>
+export const Route = ({ road = ROAD }) => <><path className="casing" d={road} pathLength={1} /><path className="route" d={road} pathLength={1} /></>
 const Pin = ({ className, x, y, fill, children }: { className?: string; x?: number; y?: number; fill: string; children: React.ReactNode }) => (
   <g className={className} transform={x === undefined ? undefined : `translate(${x} ${y})`}>
     <g className="pin"><path d="M0 0-10-14A17 17 0 1 1 10-14Z" fill={fill} stroke="#fff" strokeWidth="3" />{children}</g>
   </g>
 )
-const Star = () => <path d="M0.00 -34.60 L1.76 -29.63 L7.04 -29.49 L2.85 -26.27 L4.35 -21.21 L0.00 -24.20 L-4.35 -21.21 L-2.85 -26.27 L-7.04 -29.49 L-1.76 -29.63Z" fill="#fff" strokeLinejoin="round" />
-const Dot = ({ className, name, letter }: { className: string; name?: string; letter?: string }) => (
+export const Star = () => <path d="M0.00 -34.60 L1.76 -29.63 L7.04 -29.49 L2.85 -26.27 L4.35 -21.21 L0.00 -24.20 L-4.35 -21.21 L-2.85 -26.27 L-7.04 -29.49 L-1.76 -29.63Z" fill="#fff" strokeLinejoin="round" />
+export const Dot = ({ className, name, letter }: { className: string; name?: string; letter?: string }) => (
   <g className={className}>
     <circle r={letter ? 15 : 9} className={letter ? 'dot dot--rider' : 'dot'} />
     {letter && <text y="5" textAnchor="middle" className="dot__letter">{letter}</text>}
@@ -37,7 +37,7 @@ const Dot = ({ className, name, letter }: { className: string; name?: string; le
 
 /** A rider's photo when the community gave one, else their initial. */
 export type Face = { name: string; photo?: string }
-const FaceIn = ({ face }: { face: Face }) => face.photo ? <img className="face" src={face.photo} alt="" /> : <>{face.name[0]}</>
+export const FaceIn = ({ face }: { face: Face }) => face.photo ? <img className="face" src={face.photo} alt="" /> : <>{face.name[0]}</>
 
 // The riding screen: Mark spot by voice at speed; stop, and the big button grows between Back and End.
 const riding: Draw = (p, el) => {
@@ -295,7 +295,7 @@ const plan: Draw = (p, el) => {
   on(el, '.plan__added', added)
   q(el, '.scene__in').style.opacity = String(Math.min(1, part(p, 0, 0.03), 1 - part(p, 0.97, 1)))
 }
-const Up = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
+export const Up = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
 export const PlanScene = () => (
   <Scene draw={plan} seconds={9} still={0.75} className="card plan" label="A hosted ride's plan the night before. Riders suggest stops and vote: Breakfast at Maddur gets a third vote, and the host adds it to the route between the meeting point and Kannur.">
     <div className="join__top"><span className="date">SAT<b>19</b></span><div><p className="title">Ride to Kannur</p><small>7 riders going · you suggest, Rajan picks</small></div></div>

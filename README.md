@@ -58,6 +58,7 @@ front matter doesn't list is shown as its alt text, and a listed file missing fr
 
 Values are JSON-quoted; `slug` must match the file name. A file that doesn't fit this shape fails the build with its
 name, so the live site keeps the last good version. With no posts, `/blog` says the first posts are on their way.
+- `components/screens.tsx`: the phones on the home page, showing the app in its light theme; `components/phone.tsx` is the phone and the pieces lifted out of it.
 - `components/scenes.tsx`: the animated scenes. Each one draws itself from its progress (0 to 1); `still` is the moment shown when motion is turned off.
 
 ## Community riders' faces
